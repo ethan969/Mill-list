@@ -187,6 +187,7 @@ export async function DELETE(
     ...project.documents.map((d) => d.fileKey),
     ...project.gallery.map((g) => g.fileKey),
     ...(project.posterKey ? [project.posterKey] : []),
+    ...(project.posterVideoKey ? [project.posterVideoKey] : []),
     ...(project.logoKey ? [project.logoKey] : []),
   ];
   await Promise.allSettled(keys.map((key) => deleteObject(key)));

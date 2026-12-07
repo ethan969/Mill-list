@@ -1,6 +1,7 @@
 import PasswordGateForm from "@/components/PasswordGateForm";
 import BrandMark from "@/components/landing/BrandMark";
 import PosterImage from "@/components/landing/PosterImage";
+import PosterVideo from "@/components/landing/PosterVideo";
 import type { LandingProject } from "@/components/landing/types";
 
 export default function LandingCentered({
@@ -8,15 +9,24 @@ export default function LandingCentered({
 }: {
   project: LandingProject;
 }) {
+  const hasBackgroundArt = project.hasPosterVideo || project.hasPoster;
+
   return (
     <div className="relative isolate flex flex-1 flex-col overflow-hidden">
-      {project.hasPoster && (
+      {hasBackgroundArt && (
         <div className="absolute inset-0 -z-20 overflow-hidden">
-          <PosterImage
-            slug={project.slug}
-            sizes="100vw"
-            className="animate-kenburns h-full w-full scale-110 object-cover opacity-60"
-          />
+          {project.hasPosterVideo ? (
+            <PosterVideo
+              slug={project.slug}
+              className="h-full w-full object-cover opacity-60"
+            />
+          ) : (
+            <PosterImage
+              slug={project.slug}
+              sizes="100vw"
+              className="animate-kenburns h-full w-full scale-110 object-cover opacity-60"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-b from-background/35 via-background/55 to-background" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/45" />
         </div>
@@ -31,7 +41,7 @@ export default function LandingCentered({
         />
         <h1
           className={`animate-fade-up mt-7 max-w-4xl text-balance font-display text-6xl font-medium leading-[0.95] tracking-tight sm:text-8xl ${
-            project.hasPoster ? "text-shadow-hero" : ""
+            hasBackgroundArt ? "text-shadow-hero" : ""
           }`}
         >
           {project.title}
@@ -39,7 +49,7 @@ export default function LandingCentered({
         {project.tagline && (
           <p
             className={`animate-fade-up mt-7 max-w-xl text-balance text-base text-muted sm:text-lg ${
-              project.hasPoster ? "text-shadow-hero" : ""
+              hasBackgroundArt ? "text-shadow-hero" : ""
             }`}
             style={{ animationDelay: "0.1s" }}
           >

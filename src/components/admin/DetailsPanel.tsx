@@ -5,6 +5,7 @@ import { inputClass, Field, slugify } from "@/components/admin/FormField";
 import type { AdminProject } from "@/components/admin/types";
 import { THEMES, FONTS, getTheme } from "@/lib/themes";
 import { LANDING_LAYOUTS, ROOM_LAYOUTS } from "@/lib/layouts";
+import { uploadViaPresign } from "@/lib/client-upload";
 
 export default function DetailsPanel({
   project,
@@ -29,6 +30,10 @@ export default function DetailsPanel({
   const [revoking, setRevoking] = useState(false);
   const [posterUploading, setPosterUploading] = useState(false);
   const [posterVersion, setPosterVersion] = useState(0);
+  const [posterVideoUploading, setPosterVideoUploading] = useState(false);
+  const [posterVideoProgress, setPosterVideoProgress] = useState(0);
+  const [posterVideoError, setPosterVideoError] = useState<string | null>(null);
+  const [posterVideoVersion, setPosterVideoVersion] = useState(0);
   const [logoUploading, setLogoUploading] = useState(false);
   const [logoVersion, setLogoVersion] = useState(0);
 
@@ -81,6 +86,38 @@ export default function DetailsPanel({
       setError("Network error.");
     } finally {
       setPosterUploading(false);
+    }
+  }
+
+  async function handlePosterVideoUpload(file: File) {
+    setPosterVideoUploading(true);
+    setPosterVideoProgress(0);
+    setPosterVideoError(null);
+    try {
+      const result = await uploadViaPresign<{ project: AdminProject }>({
+        file,
+        presignPath: `/api/admin/projects/${project.id}/poster-video/presign`,
+        confirmPath: `/api/admin/projects/${project.id}/poster-video/confirm`,
+        onProgress: setPosterVideoProgress,
+      });
+
+      if (result.status === "error") {
+        setPosterVideoError(result.message);
+        return;
+      }
+      if (result.status === "not_configured") {
+        setPosterVideoError(
+          "Cloud storage isn't configured in this environment — a landing video can't be uploaded here."
+        );
+        return;
+      }
+      onUpdate(result.data.project);
+      setPosterVideoVersion((v) => v + 1);
+    } catch {
+      setPosterVideoError("Network error.");
+    } finally {
+      setPosterVideoUploading(false);
+      setPosterVideoProgress(0);
     }
   }
 
@@ -546,6 +583,48 @@ export default function DetailsPanel({
           disabled={posterUploading}
           className="text-xs text-muted"
         />
+      </section>
+
+      <section className="flex flex-col gap-3 border-t border-border pt-6">
+        <h2 className="text-xs uppercase tracking-[0.2em] text-muted">
+          Landing page video
+        </h2>
+        <p className="text-xs text-muted">
+          Optional — plays muted and looped in the same background spot as
+          the poster above, replacing it there, whenever one is set.
+        </p>
+        {project.posterVideoKey && (
+          <video
+            key={posterVideoVersion}
+            src={`/api/projects/${project.slug}/poster-video?v=${posterVideoVersion}`}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="h-32 w-56 rounded-md border border-border object-cover"
+          />
+        )}
+        <input
+          type="file"
+          accept="video/mp4,video/webm,video/quicktime"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) handlePosterVideoUpload(file);
+          }}
+          disabled={posterVideoUploading}
+          className="text-xs text-muted"
+        />
+        {posterVideoError && (
+          <p className="text-xs text-danger">{posterVideoError}</p>
+        )}
+        {posterVideoUploading && posterVideoProgress > 0 && (
+          <div className="h-1 w-56 overflow-hidden rounded-full bg-border">
+            <div
+              className="h-full bg-accent transition-[width]"
+              style={{ width: `${Math.round(posterVideoProgress * 100)}%` }}
+            />
+          </div>
+        )}
       </section>
     </div>
   );

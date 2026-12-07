@@ -74,6 +74,7 @@ export type AdminProject = {
   tagline: string | null;
   logline: string | null;
   posterKey: string | null;
+  posterVideoKey: string | null;
   logoKey: string | null;
   themeId: string;
   accentColor: string | null;

@@ -171,62 +171,70 @@ enum RecoupmentStructure {
 }
 
 model Project {
-  id                String    @id @default(cuid())
+  id                  String    @id @default(cuid())
   /// Nullable for now — backfilled by prisma/migrations/.../add_multi_tenancy_backfill,
   /// flipped NOT NULL by a later migration once every admin route is on
   /// the tenant-scoped client (see docs/multi-tenancy-plan.md Migration C).
-  companyId         String?
-  company           Company?  @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  companyId           String?
+  company             Company?  @relation(fields: [companyId], references: [id], onDelete: Restrict)
   /// Stays globally unique, deliberately not scoped per company — it's the
   /// literal public URL path (/<slug>, no company segment), so two
   /// companies colliding on a slug would collide on a URL.
-  slug              String    @unique
-  title             String
-  productionCompany String
-  tagline           String?
-  logline           String?
-  posterKey         String?
-  posterMimeType    String?
-  logoKey           String?
-  logoMimeType      String?
-  themeId           String    @default("midnight-gold")
-  accentColor       String?
-  fontId            String?
-  landingLayout     String    @default("centered")
-  roomLayout        String    @default("top-nav")
-  passwordHash      String
+  slug                String    @unique
+  title               String
+  productionCompany   String
+  tagline             String?
+  logline             String?
+  posterKey           String?
+  posterMimeType      String?
+  /// Landing-page background video, shown in the same slot as posterKey
+  /// instead of the static image when set (src/components/landing/
+  /// PosterVideo.tsx) — muted/looped/autoplaying, no poster-frame
+  /// generation or variants (unlike posterKey's sharp-generated AVIF/WebP
+  /// sizes), since a hero video doesn't need responsive srcset the way a
+  /// large LCP image does.
+  posterVideoKey      String?
+  posterVideoMimeType String?
+  logoKey             String?
+  logoMimeType        String?
+  themeId             String    @default("midnight-gold")
+  accentColor         String?
+  fontId              String?
+  landingLayout       String    @default("centered")
+  roomLayout          String    @default("top-nav")
+  passwordHash        String
   /// Bumped whenever the room password changes or an admin explicitly
   /// revokes viewer sessions — every room JWT carries the version it was
   /// issued under (src/lib/auth.ts), so bumping this invalidates every
   /// cookie issued before the bump without needing a session store.
-  sessionVersion    Int       @default(1)
-  isPublished       Boolean   @default(false)
-  aboutContent      String?
-  aboutTeam         Json?
+  sessionVersion      Int       @default(1)
+  isPublished         Boolean   @default(false)
+  aboutContent        String?
+  aboutTeam           Json?
   /// Shown on this film's dedicated page within a slate (src/app/slate/
   /// [slug]/[projectSlug]) — free text, e.g. "$2M - $4M". Not used by the
   /// project's own room.
-  approximateBudget String?
+  approximateBudget   String?
   /// Same slate-film-page-only use as approximateBudget, e.g. "Spring 2026".
-  idealShootWindow  String?
+  idealShootWindow    String?
   /// All of currency/grossBudget/equitySought/minimumTicket/financeSources
   /// below are additive finance tracking, independent of the free-text
   /// approximateBudget above — see src/lib/finance.ts for the calculations
   /// and src/app/slate/[slug] for where they're shown. Nullable/empty
   /// until an admin fills in finance details for this film.
-  currency          Currency?
+  currency            Currency?
   /// Minor units (e.g. pence, cents) — see src/lib/finance.ts for why, and
   /// for the BigInt<->number boundary (always safe for any realistic film
   /// budget; stored as BigInt purely so the database column itself can
   /// never silently overflow the way a 32-bit Int could).
-  grossBudget       BigInt?
-  equitySought      BigInt?
+  grossBudget         BigInt?
+  equitySought        BigInt?
   /// Optional per spec — a slate's finance panel can show "contact us" in
   /// its place rather than treating an unset minimum as zero.
-  minimumTicket     BigInt?
-  financeUpdatedAt  DateTime?
-  createdAt         DateTime  @default(now())
-  updatedAt         DateTime  @updatedAt
+  minimumTicket       BigInt?
+  financeUpdatedAt    DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
 
   documents      Document[]
   gallery        GalleryItem[]

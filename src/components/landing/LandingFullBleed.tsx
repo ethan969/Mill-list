@@ -1,6 +1,7 @@
 import PasswordGateForm from "@/components/PasswordGateForm";
 import BrandMark from "@/components/landing/BrandMark";
 import PosterImage from "@/components/landing/PosterImage";
+import PosterVideo from "@/components/landing/PosterVideo";
 import type { LandingProject } from "@/components/landing/types";
 
 export default function LandingFullBleed({
@@ -10,13 +11,20 @@ export default function LandingFullBleed({
 }) {
   return (
     <div className="relative isolate flex flex-1 flex-col justify-end">
-      {project.hasPoster && (
+      {(project.hasPosterVideo || project.hasPoster) && (
         <div className="absolute inset-0 -z-10">
-          <PosterImage
-            slug={project.slug}
-            sizes="100vw"
-            className="h-full w-full object-cover"
-          />
+          {project.hasPosterVideo ? (
+            <PosterVideo
+              slug={project.slug}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <PosterImage
+              slug={project.slug}
+              sizes="100vw"
+              className="h-full w-full object-cover"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
         </div>
       )}
