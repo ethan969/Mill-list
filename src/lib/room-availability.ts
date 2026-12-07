@@ -22,7 +22,14 @@ export const getRoomAvailability = cache(
         }),
         prisma.project.findUnique({
           where: { id: projectId },
-          select: { aboutContent: true, aboutTeam: true },
+          select: {
+            aboutContent: true,
+            aboutTeam: true,
+            logline: true,
+            approximateBudget: true,
+            idealShootWindow: true,
+            currency: true,
+          },
         }),
         prisma.galleryItem.count({ where: { projectId } }),
         prisma.referenceLink.count({ where: { projectId } }),
@@ -34,9 +41,19 @@ export const getRoomAvailability = cache(
     const aboutTeam = Array.isArray(project?.aboutTeam) ? project.aboutTeam : [];
 
     return {
+      overview: Boolean(
+        project?.logline?.trim() ||
+          project?.approximateBudget?.trim() ||
+          project?.idealShootWindow?.trim()
+      ),
       script: sectionsWithDocs.has("SCRIPT"),
       "creative-deck": sectionsWithDocs.has("CREATIVE_DECK"),
       financials: sectionsWithDocs.has("FINANCIALS"),
+      // Mirrors FinancePanel's own rule ("clearing [currency] turns off
+      // finance tracking for this film entirely") — the tab only appears
+      // once an admin has actually set up finance tracking, not merely
+      // because a budget/source row exists.
+      finance: Boolean(project?.currency),
       "production-plan": sectionsWithDocs.has("PRODUCTION_PLAN"),
       about: Boolean(project?.aboutContent?.trim()) || aboutTeam.length > 0,
       gallery: galleryCount > 0 || referenceCount > 0,

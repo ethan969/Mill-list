@@ -45,11 +45,13 @@ export function sectionByKey(key: DocumentSection): SectionDef {
   return found;
 }
 
-/** All six room sections in nav order, including the two non-document ones. */
+/** All room sections in nav order, including the non-document ones. */
 export const ROOM_NAV: { slug: string; label: string }[] = [
+  { slug: "overview", label: "Overview" },
   { slug: "script", label: "Script" },
   { slug: "creative-deck", label: "Creative Deck" },
   { slug: "financials", label: "Financials" },
+  { slug: "finance", label: "Finance" },
   { slug: "about", label: "About Us" },
   { slug: "production-plan", label: "Production Plan" },
   { slug: "gallery", label: "Gallery & References" },

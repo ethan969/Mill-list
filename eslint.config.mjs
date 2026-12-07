@@ -31,6 +31,8 @@ const RAW_PRISMA_ALLOWLIST = [
   // scoped by slug, not company.
   "src/app/[slug]/page.tsx",
   "src/app/[slug]/room/about/page.tsx",
+  "src/app/[slug]/room/overview/page.tsx",
+  "src/app/[slug]/room/finance/page.tsx",
   "src/app/[slug]/room/gallery/page.tsx",
   "src/app/[slug]/room/layout.tsx",
   "src/app/slate/[slug]/page.tsx",
