@@ -32,6 +32,7 @@ export default async function ProjectEditPage({
     tagline: project.tagline,
     logline: project.logline,
     posterKey: project.posterKey,
+    posterVideoKey: project.posterVideoKey,
     logoKey: project.logoKey,
     themeId: project.themeId,
     accentColor: project.accentColor,
