@@ -40,6 +40,7 @@ export default async function ProjectLandingPage({
       productionCompany: true,
       tagline: true,
       posterKey: true,
+      posterVideoKey: true,
       logoKey: true,
       themeId: true,
       accentColor: true,
@@ -62,6 +63,7 @@ export default async function ProjectLandingPage({
     productionCompany: project.productionCompany,
     tagline: project.tagline,
     hasPoster: Boolean(project.posterKey),
+    hasPosterVideo: Boolean(project.posterVideoKey),
     hasLogo: Boolean(project.logoKey),
   };
 

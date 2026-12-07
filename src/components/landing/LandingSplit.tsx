@@ -1,6 +1,7 @@
 import PasswordGateForm from "@/components/PasswordGateForm";
 import BrandMark from "@/components/landing/BrandMark";
 import PosterImage from "@/components/landing/PosterImage";
+import PosterVideo from "@/components/landing/PosterVideo";
 import type { LandingProject } from "@/components/landing/types";
 
 export default function LandingSplit({
@@ -11,13 +12,20 @@ export default function LandingSplit({
   return (
     <div className="flex flex-1 flex-col md:flex-row">
       <div className="relative h-64 w-full shrink-0 overflow-hidden bg-surface md:h-auto md:w-1/2">
-        {project.hasPoster ? (
+        {project.hasPosterVideo || project.hasPoster ? (
           <>
-            <PosterImage
-              slug={project.slug}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="h-full w-full object-cover"
-            />
+            {project.hasPosterVideo ? (
+              <PosterVideo
+                slug={project.slug}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <PosterImage
+                slug={project.slug}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="h-full w-full object-cover"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent md:bg-gradient-to-r" />
           </>
         ) : (
