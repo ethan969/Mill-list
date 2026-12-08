@@ -45,7 +45,7 @@ export default function LandingSplit({
         {project.tagline && (
           <p
             className="animate-fade-up mt-6 max-w-md text-balance text-base text-muted"
-            style={{ animationDelay: "0.1s" }}
+            style={{ animationDelay: "0.16s" }}
           >
             {project.tagline}
           </p>
@@ -53,9 +53,9 @@ export default function LandingSplit({
 
         <div
           className="animate-fade-up mt-14 flex flex-col items-start"
-          style={{ animationDelay: "0.15s" }}
+          style={{ animationDelay: "0.24s" }}
         >
-          <p className="mb-5 text-xs uppercase tracking-[0.3em] text-muted">
+          <p className="label-caps mb-5 text-muted">
             Private Data Room
           </p>
           <PasswordGateForm slug={project.slug} />

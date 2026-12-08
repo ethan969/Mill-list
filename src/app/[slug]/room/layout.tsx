@@ -5,6 +5,7 @@ import { getRoomAvailability } from "@/lib/room-availability";
 import RoomNav from "@/components/RoomNav";
 import RoomSidebar from "@/components/RoomSidebar";
 import ThemeWrapper from "@/components/ThemeWrapper";
+import IntroCurtain from "@/components/IntroCurtain";
 
 export default async function RoomLayout({
   params,
@@ -46,6 +47,7 @@ export default async function RoomLayout({
       >
         <div aria-hidden className="grain-overlay -z-10" />
         <div aria-hidden className="vignette-overlay -z-10" />
+        <IntroCurtain slug={slug} />
         <RoomSidebar
           slug={slug}
           title={project.title}
@@ -68,6 +70,7 @@ export default async function RoomLayout({
     >
       <div aria-hidden className="grain-overlay -z-10" />
       <div aria-hidden className="vignette-overlay -z-10" />
+      <IntroCurtain slug={slug} />
       <RoomNav
         slug={slug}
         title={project.title}

@@ -37,7 +37,7 @@ export default function LandingCentered({
         <BrandMark project={project} className="animate-fade-up mb-7" />
         <div
           className="animate-fade-up h-px w-10 bg-accent/70"
-          style={{ animationDelay: "0.05s" }}
+          style={{ animationDelay: "0.08s" }}
         />
         <h1
           className={`animate-fade-up mt-7 max-w-4xl text-balance font-display text-6xl font-medium leading-[0.95] tracking-tight sm:text-8xl ${
@@ -51,7 +51,7 @@ export default function LandingCentered({
             className={`animate-fade-up mt-7 max-w-xl text-balance text-base text-muted sm:text-lg ${
               hasBackgroundArt ? "text-shadow-hero" : ""
             }`}
-            style={{ animationDelay: "0.1s" }}
+            style={{ animationDelay: "0.16s" }}
           >
             {project.tagline}
           </p>
@@ -59,9 +59,9 @@ export default function LandingCentered({
 
         <div
           className="animate-fade-up mt-16 flex flex-col items-center rounded-xl border border-border/60 bg-surface/50 px-8 py-7 backdrop-blur-sm"
-          style={{ animationDelay: "0.18s" }}
+          style={{ animationDelay: "0.24s" }}
         >
-          <p className="mb-5 text-[11px] uppercase tracking-[0.35em] text-muted">
+          <p className="label-caps mb-5 text-muted">
             Private Data Room
           </p>
           <PasswordGateForm slug={project.slug} />

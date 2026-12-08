@@ -32,7 +32,7 @@ export default function SlateFilmGrid({
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 sm:px-8">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.3em] text-muted">
+              <p className="label-caps text-muted">
                 Curated Slate
               </p>
               <h1 className="mt-2 font-display text-4xl">{title}</h1>
