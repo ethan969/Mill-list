@@ -22,7 +22,7 @@ export default function FinanceStat({
   currencySymbol?: string;
 }) {
   return (
-    <div className="rounded-md border border-border bg-background/40 p-3">
+    <div>
       <p className="label-caps text-muted">{label}</p>
       <p className="mt-1 font-figure text-sm font-medium">
         {numericValue !== undefined && kind ? (

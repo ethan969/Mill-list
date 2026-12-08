@@ -50,8 +50,8 @@ export default async function FinancePage({
     : "";
 
   return (
-    <div className="rounded-lg border border-border bg-surface p-5 sm:p-6">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <div>
+      <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
         {finance.budget !== null && (
           <FinanceStat
             label="Budget"

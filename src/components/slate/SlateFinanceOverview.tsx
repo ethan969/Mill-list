@@ -61,7 +61,7 @@ export default function SlateFinanceOverview({
   );
 
   return (
-    <section className="flex flex-col gap-6 rounded-lg border border-border bg-surface p-5 sm:p-6">
+    <section className="flex flex-col gap-6">
       <div>
         <h2 className="font-display text-2xl">Finance</h2>
         <p className="mt-1 text-xs text-muted">
@@ -80,7 +80,7 @@ export default function SlateFinanceOverview({
         </p>
       )}
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
         <FinanceStat
           label="Aggregate budget"
           numericValue={finance.totalBudget}
