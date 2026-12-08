@@ -62,8 +62,14 @@ export default function SlateFilmGrid({
           </p>
         ) : (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {films.map((film) => (
-              <SlateFilmCard key={film.slug} slateSlug={slug} film={film} />
+            {films.map((film, i) => (
+              <div
+                key={film.slug}
+                className="animate-fade-up"
+                style={{ animationDelay: `${Math.min(i, 6) * 80}ms` }}
+              >
+                <SlateFilmCard slateSlug={slug} film={film} />
+              </div>
             ))}
           </div>
         )}
