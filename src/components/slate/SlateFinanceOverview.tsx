@@ -1,7 +1,7 @@
 import Link from "next/link";
 import CapitalStackChart from "@/components/slate/CapitalStackChart";
+import FinanceStat from "@/components/FinanceStat";
 import { CURRENCY_SYMBOLS, RECOUPMENT_STRUCTURES, type CurrencyOption } from "@/lib/finance-options";
-import { formatMoneyMinorToMajor } from "@/lib/money";
 
 export type SlateFinanceFilmRow =
   | {
@@ -56,7 +56,6 @@ export default function SlateFinanceOverview({
   finance: SlateFinanceData;
 }) {
   const symbol = CURRENCY_SYMBOLS[finance.displayCurrency as CurrencyOption] ?? "";
-  const fmt = (minor: number) => `${symbol}${formatMoneyMinorToMajor(minor)}`;
   const structure = RECOUPMENT_STRUCTURES.find(
     (r) => r.value === finance.recoupmentStructure
   );
@@ -82,25 +81,44 @@ export default function SlateFinanceOverview({
       )}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Aggregate budget" value={fmt(finance.totalBudget)} />
-        <Stat
-          label="% financed"
-          value={
-            finance.percentFinanced !== null
-              ? `${finance.percentFinanced.toFixed(1)}%`
-              : "—"
-          }
+        <FinanceStat
+          label="Aggregate budget"
+          numericValue={finance.totalBudget}
+          kind="money"
+          currencySymbol={symbol}
         />
-        <Stat label="Committed" value={fmt(finance.committedTotal)} />
-        <Stat
+        {finance.percentFinanced !== null ? (
+          <FinanceStat label="% financed" numericValue={finance.percentFinanced} kind="percent" />
+        ) : (
+          <FinanceStat label="% financed" value="—" />
+        )}
+        <FinanceStat
+          label="Committed"
+          numericValue={finance.committedTotal}
+          kind="money"
+          currencySymbol={symbol}
+        />
+        <FinanceStat
           label="In negotiation + sought"
-          value={fmt(finance.inNegotiationTotal + finance.soughtTotal)}
+          numericValue={finance.inNegotiationTotal + finance.soughtTotal}
+          kind="money"
+          currencySymbol={symbol}
         />
         {finance.equitySought !== null && (
-          <Stat label="Equity sought" value={fmt(finance.equitySought)} />
+          <FinanceStat
+            label="Equity sought"
+            numericValue={finance.equitySought}
+            kind="money"
+            currencySymbol={symbol}
+          />
         )}
         {finance.minimumTicket !== null && (
-          <Stat label="Minimum ticket" value={`From ${fmt(finance.minimumTicket)}`} />
+          <FinanceStat
+            label="Minimum ticket"
+            numericValue={finance.minimumTicket}
+            kind="moneyFrom"
+            currencySymbol={symbol}
+          />
         )}
       </div>
 
@@ -165,14 +183,5 @@ export default function SlateFinanceOverview({
         {finance.disclaimerText && <p>{finance.disclaimerText}</p>}
       </div>
     </section>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-md border border-border bg-background/40 p-3">
-      <p className="text-[10px] uppercase tracking-[0.15em] text-muted">{label}</p>
-      <p className="mt-1 text-sm">{value}</p>
-    </div>
   );
 }
