@@ -6,6 +6,7 @@ import RoomNav from "@/components/RoomNav";
 import RoomSidebar from "@/components/RoomSidebar";
 import ThemeWrapper from "@/components/ThemeWrapper";
 import IntroCurtain from "@/components/IntroCurtain";
+import RoomBackdrop from "@/components/RoomBackdrop";
 
 export default async function RoomLayout({
   params,
@@ -24,6 +25,8 @@ export default async function RoomLayout({
       fontId: true,
       roomLayout: true,
       logoKey: true,
+      posterKey: true,
+      posterVideoKey: true,
     },
   });
 
@@ -45,6 +48,11 @@ export default async function RoomLayout({
         fontId={project.fontId}
         className="relative isolate flex flex-1"
       >
+        <RoomBackdrop
+          slug={slug}
+          hasPoster={Boolean(project.posterKey)}
+          hasPosterVideo={Boolean(project.posterVideoKey)}
+        />
         <div aria-hidden className="grain-overlay -z-10" />
         <div aria-hidden className="vignette-overlay -z-10" />
         <IntroCurtain slug={slug} />
@@ -68,6 +76,11 @@ export default async function RoomLayout({
       fontId={project.fontId}
       className="relative isolate flex flex-1 flex-col"
     >
+      <RoomBackdrop
+        slug={slug}
+        hasPoster={Boolean(project.posterKey)}
+        hasPosterVideo={Boolean(project.posterVideoKey)}
+      />
       <div aria-hidden className="grain-overlay -z-10" />
       <div aria-hidden className="vignette-overlay -z-10" />
       <IntroCurtain slug={slug} />

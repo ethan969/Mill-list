@@ -8,6 +8,7 @@ import {
 } from "@/lib/require-slate-film-access";
 import ThemeWrapper from "@/components/ThemeWrapper";
 import PosterImage from "@/components/landing/PosterImage";
+import RoomBackdrop from "@/components/RoomBackdrop";
 import SlateExitButton from "@/components/slate/SlateExitButton";
 import DocumentSectionView from "@/components/DocumentSectionView";
 import CapitalStackChart from "@/components/slate/CapitalStackChart";
@@ -62,6 +63,7 @@ export default async function SlateFilmPage({
         tagline: true,
         logline: true,
         posterKey: true,
+        posterVideoKey: true,
         themeId: true,
         accentColor: true,
         fontId: true,
@@ -108,8 +110,15 @@ export default async function SlateFilmPage({
       themeId={project.themeId}
       accentColor={project.accentColor}
       fontId={project.fontId}
-      className="flex flex-1 flex-col"
+      className="relative isolate flex flex-1 flex-col"
     >
+      <RoomBackdrop
+        slug={projectSlug}
+        hasPoster={Boolean(project.posterKey)}
+        hasPosterVideo={Boolean(project.posterVideoKey)}
+      />
+      <div aria-hidden className="grain-overlay -z-10" />
+      <div aria-hidden className="vignette-overlay -z-10" />
       <header className="border-b border-border">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-5 py-6 sm:px-8">
           <Link
