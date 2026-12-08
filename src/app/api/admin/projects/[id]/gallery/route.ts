@@ -4,7 +4,7 @@ import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth";
 import { putObject, buildAssetKey } from "@/lib/storage";
 import { createGalleryItemRecord } from "@/lib/gallery";
-import { GALLERY_MIME_TYPES, MAX_GALLERY_BYTES } from "@/lib/upload-limits";
+import { GALLERY_MIME_TYPES, MAX_GALLERY_BYTES, galleryItemTypeFromMime } from "@/lib/upload-limits";
 
 export async function GET(
   _request: NextRequest,
@@ -55,13 +55,14 @@ export async function POST(
     );
   }
 
-  const type = file.type.startsWith("video/") ? "VIDEO" : "IMAGE";
+  const type = galleryItemTypeFromMime(file.type);
   const buffer = Buffer.from(await file.arrayBuffer());
   const key = buildAssetKey(id, "gallery", randomUUID(), file.name);
   await putObject(key, buffer, file.type);
 
   const item = await createGalleryItemRecord({
     projectId: id,
+    companyId: project.companyId,
     type,
     fileName: file.name,
     mimeType: file.type,
