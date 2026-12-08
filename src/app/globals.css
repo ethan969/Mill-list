@@ -117,6 +117,17 @@ body {
   background-size: 160px 160px;
 }
 
+/* Darkens toward each theme's own background color (not a hardcoded
+   black), so it reads correctly against both dark themes and the one
+   light theme (paper-ink). */
+.vignette-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, var(--background) 130%);
+  opacity: 0.6;
+}
+
 .text-shadow-hero {
   text-shadow:
     0 2px 28px rgba(0, 0, 0, 0.5),

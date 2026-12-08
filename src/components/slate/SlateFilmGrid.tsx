@@ -25,7 +25,9 @@ export default function SlateFilmGrid({
     .filter(Boolean);
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="relative isolate flex flex-1 flex-col overflow-hidden">
+      <div aria-hidden className="grain-overlay -z-10" />
+      <div aria-hidden className="vignette-overlay -z-10" />
       <header className="border-b border-border">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 sm:px-8">
           <div className="flex items-start justify-between gap-4">

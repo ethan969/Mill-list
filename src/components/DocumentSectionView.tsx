@@ -37,7 +37,9 @@ export default function DocumentSectionView({
   if (!active) return null;
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="relative isolate flex flex-col gap-5">
+      <div aria-hidden className="grain-overlay -z-10" style={{ opacity: 0.025 }} />
+      <div aria-hidden className="vignette-overlay -z-10" style={{ opacity: 0.3 }} />
       {documents.length > 1 && (
         <div className="flex flex-wrap gap-2">
           {documents.map((doc) => (

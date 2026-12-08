@@ -42,8 +42,10 @@ export default async function RoomLayout({
         themeId={project.themeId}
         accentColor={project.accentColor}
         fontId={project.fontId}
-        className="flex flex-1"
+        className="relative isolate flex flex-1"
       >
+        <div aria-hidden className="grain-overlay -z-10" />
+        <div aria-hidden className="vignette-overlay -z-10" />
         <RoomSidebar
           slug={slug}
           title={project.title}
@@ -62,8 +64,10 @@ export default async function RoomLayout({
       themeId={project.themeId}
       accentColor={project.accentColor}
       fontId={project.fontId}
-      className="flex flex-1 flex-col"
+      className="relative isolate flex flex-1 flex-col"
     >
+      <div aria-hidden className="grain-overlay -z-10" />
+      <div aria-hidden className="vignette-overlay -z-10" />
       <RoomNav
         slug={slug}
         title={project.title}
