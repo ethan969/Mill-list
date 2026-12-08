@@ -1,5 +1,5 @@
-import Link from "next/link";
 import PosterImage from "@/components/landing/PosterImage";
+import FilmCurtainTransition from "@/components/slate/FilmCurtainTransition";
 
 export type SlateFilm = {
   slug: string;
@@ -17,9 +17,9 @@ export default function SlateFilmCard({
   film: SlateFilm;
 }) {
   return (
-    <Link
+    <FilmCurtainTransition
       href={`/slate/${slateSlug}/${film.slug}`}
-      className="group relative flex aspect-[2/3] flex-col justify-end overflow-hidden rounded-lg border border-border bg-surface transition-colors hover:border-accent"
+      className="group relative flex aspect-[2/3] flex-col justify-end overflow-hidden rounded-lg border border-border bg-surface shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-300 hover:border-accent hover:shadow-[var(--shadow-raised)]"
     >
       {film.hasPoster && (
         <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -32,9 +32,7 @@ export default function SlateFilmCard({
         </div>
       )}
       <div className="relative flex flex-col gap-1 p-5">
-        <p className="text-[10px] uppercase tracking-[0.25em] text-muted">
-          {film.productionCompany}
-        </p>
+        <p className="label-caps text-muted">{film.productionCompany}</p>
         <h3 className="font-display text-2xl leading-tight">{film.title}</h3>
         {film.tagline && (
           <p className="mt-1 line-clamp-2 text-xs text-muted">{film.tagline}</p>
@@ -43,6 +41,6 @@ export default function SlateFilmCard({
           View film →
         </span>
       </div>
-    </Link>
+    </FilmCurtainTransition>
   );
 }

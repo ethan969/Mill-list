@@ -47,10 +47,7 @@ export default function PasswordGateForm({
 
   return (
     <form onSubmit={handleSubmit} className="w-full max-w-xs">
-      <label
-        htmlFor="password"
-        className="block text-[11px] uppercase tracking-[0.2em] text-muted mb-2"
-      >
+      <label htmlFor="password" className="label-caps mb-2 block text-muted">
         Enter password
       </label>
       <div className="flex items-center gap-1 rounded-full border border-border bg-surface/80 p-1 pl-4 shadow-lg shadow-black/20 transition-colors focus-within:border-accent">

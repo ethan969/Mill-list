@@ -140,6 +140,7 @@ enum DocumentSection {
 enum GalleryItemType {
   IMAGE
   VIDEO
+  AUDIO
 }
 
 enum Currency {
