@@ -105,6 +105,13 @@ body {
   animation: kenburns 22s ease-out forwards;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-kenburns {
+    animation: none;
+  }
+}
+
 /* Subtle film-grain texture, layered over hero imagery so flat gradients
    never look like a plain color wash. */
 .grain-overlay {
