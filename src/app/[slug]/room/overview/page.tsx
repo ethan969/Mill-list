@@ -33,9 +33,7 @@ export default async function OverviewPage({
     <div className="flex flex-col gap-10">
       {project.logline && (
         <div>
-          <h2 className="text-xs uppercase tracking-[0.25em] text-muted">
-            Logline
-          </h2>
+          <h2 className="label-caps text-muted">Logline</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/90">
             {project.logline}
           </p>

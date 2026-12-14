@@ -31,13 +31,11 @@ export default function RoomSidebar({
       <div>
         {logoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={logoUrl} alt={title} className="h-8 w-auto object-contain" />
+          <img src={logoUrl} alt={title} className="h-7 w-auto object-contain" />
         ) : (
-          <p className="font-display text-lg leading-tight tracking-wide">
-            {title}
-          </p>
+          <p className="label-caps text-foreground">{title}</p>
         )}
-        <nav className="mt-8 flex flex-col gap-1 text-sm">
+        <nav className="mt-8 flex flex-col gap-1">
           {items.length === 0 && (
             <p className="text-xs text-muted">Nothing published yet.</p>
           )}
@@ -48,10 +46,10 @@ export default function RoomSidebar({
               <Link
                 key={item.slug}
                 href={href}
-                className={`rounded-md px-3 py-2 transition-colors ${
+                className={`label-caps rounded-full border px-4 py-2.5 transition-colors ${
                   active
-                    ? "bg-surface text-foreground"
-                    : "text-muted hover:bg-surface hover:text-foreground"
+                    ? "border-foreground/30 bg-foreground/10 text-foreground"
+                    : "border-transparent text-muted hover:border-border hover:text-foreground"
                 }`}
               >
                 {item.label}
@@ -62,7 +60,7 @@ export default function RoomSidebar({
       </div>
       <button
         onClick={handleExit}
-        className="text-left text-[11px] uppercase tracking-widest text-muted hover:text-accent transition-colors"
+        className="label-caps w-fit rounded-full border border-border px-4 py-2 text-muted transition-colors hover:border-foreground/50 hover:text-foreground"
       >
         Exit room
       </button>

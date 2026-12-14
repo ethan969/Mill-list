@@ -53,8 +53,6 @@ export default async function RoomLayout({
           hasPoster={Boolean(project.posterKey)}
           hasPosterVideo={Boolean(project.posterVideoKey)}
         />
-        <div aria-hidden className="grain-overlay -z-10" />
-        <div aria-hidden className="vignette-overlay -z-10" />
         <IntroCurtain slug={slug} />
         <RoomSidebar
           slug={slug}
@@ -81,8 +79,6 @@ export default async function RoomLayout({
         hasPoster={Boolean(project.posterKey)}
         hasPosterVideo={Boolean(project.posterVideoKey)}
       />
-      <div aria-hidden className="grain-overlay -z-10" />
-      <div aria-hidden className="vignette-overlay -z-10" />
       <IntroCurtain slug={slug} />
       <RoomNav
         slug={slug}
