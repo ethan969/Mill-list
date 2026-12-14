@@ -143,10 +143,8 @@ export default async function SlateFilmPage({
             </div>
           )}
           <div className="flex flex-col gap-3">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-muted">
-              {project.productionCompany}
-            </p>
-            <h1 className="font-display text-4xl">{project.title}</h1>
+            <p className="label-caps text-muted">{project.productionCompany}</p>
+            <h1 className="font-display text-section">{project.title}</h1>
             {project.tagline && (
               <p className="text-sm text-muted">{project.tagline}</p>
             )}
@@ -155,9 +153,7 @@ export default async function SlateFilmPage({
 
         {project.logline && (
           <div>
-            <h2 className="text-xs uppercase tracking-[0.25em] text-muted">
-              Logline
-            </h2>
+            <h2 className="label-caps text-muted">Logline</h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/90">
               {project.logline}
             </p>
@@ -165,31 +161,23 @@ export default async function SlateFilmPage({
         )}
 
         {(project.approximateBudget || project.idealShootWindow) && (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
             {project.approximateBudget && (
-              <div>
-                <p className="label-caps text-muted">Approximate budget</p>
-                <p className="mt-2 font-display text-xl">
-                  {project.approximateBudget}
-                </p>
-              </div>
+              <FinanceStat label="Approximate budget" value={project.approximateBudget} />
             )}
             {project.idealShootWindow && (
-              <div>
-                <p className="label-caps text-muted">Ideal shooting window</p>
-                <p className="mt-2 font-display text-xl">
-                  {project.idealShootWindow}
-                </p>
-              </div>
+              <FinanceStat
+                label="Ideal shooting window"
+                value={project.idealShootWindow}
+                icon="calendar"
+              />
             )}
           </div>
         )}
 
         {finance && (
           <div>
-            <h2 className="text-xs uppercase tracking-[0.25em] text-muted">
-              Finance
-            </h2>
+            <h2 className="label-caps text-muted">Finance</h2>
             <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
               {finance.budget !== null && (
                 <FinanceStat
@@ -251,9 +239,7 @@ export default async function SlateFilmPage({
 
         {team.length > 0 && (
           <div>
-            <h2 className="text-xs uppercase tracking-[0.25em] text-muted">
-              Team
-            </h2>
+            <h2 className="label-caps text-muted">Team</h2>
             <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {team.map((member, i) => (
                 <div

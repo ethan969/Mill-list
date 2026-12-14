@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   bigIntMinorToNumber,
   formatMoneyMinorToMajor,
+  groupMoneyDigits,
   parseMoneyMajorToMinor,
 } from "@/lib/money";
 
@@ -56,6 +57,20 @@ describe("formatMoneyMinorToMajor", () => {
 
   it("pads single-digit minor units", () => {
     expect(formatMoneyMinorToMajor(5)).toBe("0.05");
+  });
+});
+
+describe("groupMoneyDigits", () => {
+  it("adds thousand separators to the whole part only", () => {
+    expect(groupMoneyDigits("1234567.89")).toBe("1,234,567.89");
+  });
+
+  it("leaves a small amount unchanged", () => {
+    expect(groupMoneyDigits("19.99")).toBe("19.99");
+  });
+
+  it("preserves a negative sign", () => {
+    expect(groupMoneyDigits("-500000.50")).toBe("-500,000.50");
   });
 });
 

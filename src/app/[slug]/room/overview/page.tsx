@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { getRoomAvailability, firstAvailableSection } from "@/lib/room-availability";
 import { requireRoomAccess } from "@/lib/require-room-access";
 import EmptyState from "@/components/EmptyState";
+import FinanceStat from "@/components/FinanceStat";
 
 export default async function OverviewPage({
   params,
@@ -41,22 +42,16 @@ export default async function OverviewPage({
       )}
 
       {(project.approximateBudget || project.idealShootWindow) && (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
           {project.approximateBudget && (
-            <div>
-              <p className="label-caps text-muted">Approximate budget</p>
-              <p className="mt-2 font-display text-xl">
-                {project.approximateBudget}
-              </p>
-            </div>
+            <FinanceStat label="Approximate budget" value={project.approximateBudget} />
           )}
           {project.idealShootWindow && (
-            <div>
-              <p className="label-caps text-muted">Ideal shooting window</p>
-              <p className="mt-2 font-display text-xl">
-                {project.idealShootWindow}
-              </p>
-            </div>
+            <FinanceStat
+              label="Ideal shooting window"
+              value={project.idealShootWindow}
+              icon="calendar"
+            />
           )}
         </div>
       )}

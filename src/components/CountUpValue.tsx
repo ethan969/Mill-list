@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { animate } from "motion/react";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { DURATION } from "@/lib/motion-tokens";
-import { formatMoneyMinorToMajor } from "@/lib/money";
+import { formatMoneyMinorToMajor, groupMoneyDigits } from "@/lib/money";
 
 export type CountUpKind = "money" | "moneyFrom" | "percent";
 
@@ -15,9 +15,9 @@ export type CountUpKind = "money" | "moneyFrom" | "percent";
 function formatValue(kind: CountUpKind, n: number, currencySymbol: string): string {
   switch (kind) {
     case "money":
-      return `${currencySymbol}${formatMoneyMinorToMajor(n)}`;
+      return `${currencySymbol}${groupMoneyDigits(formatMoneyMinorToMajor(n))}`;
     case "moneyFrom":
-      return `From ${currencySymbol}${formatMoneyMinorToMajor(n)}`;
+      return `From ${currencySymbol}${groupMoneyDigits(formatMoneyMinorToMajor(n))}`;
     case "percent":
       return `${n.toFixed(1)}%`;
   }

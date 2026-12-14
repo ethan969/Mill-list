@@ -87,8 +87,8 @@ const OTHER_SLATE_PASSWORD = "other-slate-integration-test-password";
 // currency is USD, converted via the 1.25 FxRate row created below — so a
 // figure appearing in GBP (own-currency, per-film page) vs. USD (converted,
 // slate Overview) also proves the two pages never mix currencies.
-const COMMITTED_SOURCE_AMOUNT_MINOR = 123456; // "1234.56" GBP
-const COMMITTED_SOURCE_AMOUNT_CONVERTED = "1543.20"; // 1234.56 * 1.25 USD
+const COMMITTED_SOURCE_AMOUNT_MINOR = 123456; // "1,234.56" GBP
+const COMMITTED_SOURCE_AMOUNT_CONVERTED = "1,543.20"; // 1234.56 * 1.25 USD, as displayed (comma-grouped)
 
 beforeAll(async () => {
   slug = `room-gate-test-${crypto.randomUUID()}`;
@@ -408,7 +408,7 @@ function slateFilmSecrets(): string[] {
     // the slate Overview's converted equivalent (proves the aggregate
     // figures aren't somehow computed/cached pre-auth either), and the
     // slate's recoupment/disclaimer copy.
-    "1234.56",
+    "1,234.56",
     COMMITTED_SOURCE_AMOUNT_CONVERTED,
     secretRecoupmentNote,
     secretDisclaimerText,
@@ -538,7 +538,7 @@ describe("the slate's own gate/landing page (src/app/slate/[slug])", () => {
     const body = await res.text();
     // Converted (USD) figures, not the project's own GBP amount.
     expect(body).toContain(COMMITTED_SOURCE_AMOUNT_CONVERTED);
-    expect(body).not.toContain("1234.56");
+    expect(body).not.toContain("1,234.56");
     expect(body).toContain("Ring-fenced");
     expect(body).toContain(secretRecoupmentNote);
     expect(body).toContain(secretDisclaimerText);
@@ -635,7 +635,7 @@ describe("a film's dedicated slate page (src/app/slate/[slug]/[projectSlug])", (
     expect(res.status).toBe(200);
     const body = await res.text();
     // Own-currency (GBP) figure, not the slate Overview's USD conversion.
-    expect(body).toContain("1234.56");
+    expect(body).toContain("1,234.56");
     expect(body).not.toContain(COMMITTED_SOURCE_AMOUNT_CONVERTED);
   });
 

@@ -34,6 +34,20 @@ export function formatMoneyMinorToMajor(minor: number): string {
   return `${negative ? "-" : ""}${whole}.${String(frac).padStart(2, "0")}`;
 }
 
+/**
+ * Display-only: adds thousand separators to an already-formatted
+ * "1234.00"-style string from formatMoneyMinorToMajor. Never used for a
+ * value that round-trips back into parseMoneyMajorToMinor (which
+ * rejects commas) — admin edit forms keep the unseparated string.
+ */
+export function groupMoneyDigits(formatted: string): string {
+  const negative = formatted.startsWith("-");
+  const unsigned = negative ? formatted.slice(1) : formatted;
+  const [whole, frac] = unsigned.split(".");
+  const groupedWhole = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return `${negative ? "-" : ""}${groupedWhole}${frac !== undefined ? `.${frac}` : ""}`;
+}
+
 /** Converts a Prisma BigInt minor-unit column to a plain number for JSON responses — see schema.prisma's Project.grossBudget comment for why this is always safe. */
 export function bigIntMinorToNumber(value: bigint | null): number | null {
   return value === null ? null : Number(value);

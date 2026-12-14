@@ -1,4 +1,4 @@
-import { formatMoneyMinorToMajor } from "@/lib/money";
+import { formatMoneyMinorToMajor, groupMoneyDigits } from "@/lib/money";
 
 /**
  * A server-rendered (no client JS, no charting library) horizontal
@@ -28,7 +28,7 @@ export default function CapitalStackChart({
   const gap = hasBudget && !exceedsBudget ? budget - totalSources : 0;
 
   const pct = (minor: number) => (minor / scale) * 100;
-  const fmt = (minor: number) => `${currencySymbol}${formatMoneyMinorToMajor(minor)}`;
+  const fmt = (minor: number) => `${currencySymbol}${groupMoneyDigits(formatMoneyMinorToMajor(minor))}`;
 
   const segments = [
     { label: "Committed", minor: committed, opacity: 1 },

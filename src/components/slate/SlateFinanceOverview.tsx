@@ -63,7 +63,7 @@ export default function SlateFinanceOverview({
   return (
     <section className="flex flex-col gap-6">
       <div>
-        <h2 className="font-display text-2xl">Finance</h2>
+        <h2 className="font-display text-section">Finance</h2>
         <p className="mt-1 text-xs text-muted">
           Figures shown in {finance.displayCurrency}, converted from each
           film&apos;s own currency using the most recent stored exchange
@@ -124,9 +124,7 @@ export default function SlateFinanceOverview({
 
       {structure && (
         <div className="border-t border-border pt-4">
-          <p className="text-xs font-medium uppercase tracking-[0.15em] text-muted">
-            {structure.label}
-          </p>
+          <p className="label-caps text-muted">{structure.label}</p>
           <p className="mt-1 text-sm text-foreground/90">{structure.description}</p>
           {finance.recoupmentNote && (
             <p className="mt-2 text-sm text-foreground/80">{finance.recoupmentNote}</p>
@@ -136,9 +134,7 @@ export default function SlateFinanceOverview({
 
       {finance.films.length > 0 && (
         <div className="flex flex-col gap-5 border-t border-border pt-4">
-          <p className="text-xs font-medium uppercase tracking-[0.15em] text-muted">
-            By film
-          </p>
+          <p className="label-caps text-muted">By film</p>
           {finance.films.map((film) =>
             film.ok ? (
               <div key={film.projectSlug} className="flex flex-col gap-2">
