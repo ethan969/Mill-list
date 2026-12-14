@@ -26,8 +26,6 @@ export default function SlateFilmGrid({
 
   return (
     <div className="relative isolate flex flex-1 flex-col overflow-hidden">
-      <div aria-hidden className="grain-overlay -z-10" />
-      <div aria-hidden className="vignette-overlay -z-10" />
       <header className="border-b border-border">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 sm:px-8">
           <div className="flex items-start justify-between gap-4">
@@ -35,7 +33,7 @@ export default function SlateFilmGrid({
               <p className="label-caps text-muted">
                 Curated Slate
               </p>
-              <h1 className="mt-2 font-display text-4xl">{title}</h1>
+              <h1 className="mt-2 font-display text-section">{title}</h1>
             </div>
             <SlateExitButton slug={slug} />
           </div>
@@ -61,11 +59,11 @@ export default function SlateFilmGrid({
             This slate doesn&apos;t have any films available yet.
           </p>
         ) : (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-12 gap-2">
             {films.map((film, i) => (
               <div
                 key={film.slug}
-                className="animate-fade-up"
+                className="animate-fade-up col-span-12 sm:col-span-6 lg:col-span-4"
                 style={{ animationDelay: `${Math.min(i, 6) * 80}ms` }}
               >
                 <SlateFilmCard slateSlug={slug} film={film} />

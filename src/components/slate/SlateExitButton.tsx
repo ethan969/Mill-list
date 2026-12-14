@@ -13,7 +13,7 @@ export default function SlateExitButton({ slug }: { slug: string }) {
   return (
     <button
       onClick={handleExit}
-      className="shrink-0 text-[11px] uppercase tracking-widest text-muted hover:text-accent transition-colors"
+      className="label-caps shrink-0 rounded-full border border-border px-4 py-2 text-muted transition-colors hover:border-foreground/50 hover:text-foreground"
     >
       Exit slate
     </button>

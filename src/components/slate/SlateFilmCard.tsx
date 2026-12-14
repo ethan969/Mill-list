@@ -19,7 +19,7 @@ export default function SlateFilmCard({
   return (
     <FilmCurtainTransition
       href={`/slate/${slateSlug}/${film.slug}`}
-      className="group relative flex aspect-[2/3] flex-col justify-end overflow-hidden rounded-lg border border-border bg-surface shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-300 hover:border-accent hover:shadow-[var(--shadow-raised)]"
+      className="group relative flex aspect-[2/3] flex-col justify-end overflow-hidden rounded-lg border border-border bg-surface transition-colors duration-300 hover:border-foreground/50"
     >
       {film.hasPoster && (
         <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -33,11 +33,11 @@ export default function SlateFilmCard({
       )}
       <div className="relative flex flex-col gap-1 p-5">
         <p className="label-caps text-muted">{film.productionCompany}</p>
-        <h3 className="font-display text-2xl leading-tight">{film.title}</h3>
+        <h3 className="font-display text-3xl leading-tight">{film.title}</h3>
         {film.tagline && (
           <p className="mt-1 line-clamp-2 text-xs text-muted">{film.tagline}</p>
         )}
-        <span className="mt-3 text-[11px] uppercase tracking-[0.2em] text-accent opacity-0 transition-opacity group-hover:opacity-100">
+        <span className="label-caps mt-3 text-foreground opacity-0 transition-opacity group-hover:opacity-100">
           View film →
         </span>
       </div>

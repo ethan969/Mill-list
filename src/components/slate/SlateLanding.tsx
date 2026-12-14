@@ -11,18 +11,10 @@ export default function SlateLanding({
 }) {
   return (
     <div className="relative isolate flex flex-1 flex-col overflow-hidden">
-      <div aria-hidden className="grain-overlay -z-10" />
-
       <div className="flex flex-1 flex-col items-center justify-center px-6 py-24 text-center">
-        <p className="animate-fade-up label-caps text-muted">
-          Curated Slate
-        </p>
-        <div
-          className="animate-fade-up mt-7 h-px w-10 bg-accent/70"
-          style={{ animationDelay: "0.08s" }}
-        />
+        <p className="animate-fade-up label-caps text-muted">Curated Slate</p>
         <h1
-          className="animate-fade-up mt-7 max-w-4xl text-balance font-display text-6xl font-medium leading-[0.95] tracking-tight sm:text-8xl"
+          className="animate-fade-up mt-7 max-w-4xl text-balance font-display text-display leading-[0.85] tracking-[-0.03em]"
           style={{ animationDelay: "0.08s" }}
         >
           {title}
@@ -37,12 +29,10 @@ export default function SlateLanding({
         )}
 
         <div
-          className="animate-fade-up mt-16 flex flex-col items-center rounded-xl border border-border/60 bg-surface/50 px-8 py-7 backdrop-blur-sm"
+          className="animate-fade-up mt-14 flex flex-col items-center rounded-lg border border-border bg-surface/90 px-8 py-7"
           style={{ animationDelay: "0.24s" }}
         >
-          <p className="label-caps mb-5 text-muted">
-            Private Slate
-          </p>
+          <p className="label-caps mb-5 text-muted">Private Slate</p>
           <PasswordGateForm
             slug={slug}
             authPath={`/api/slate/${slug}/auth`}
@@ -51,7 +41,7 @@ export default function SlateLanding({
         </div>
       </div>
 
-      <footer className="relative border-t border-border/30 pb-8 pt-6 text-center text-[11px] tracking-wide text-muted/70">
+      <footer className="relative border-t border-border pb-8 pt-6 text-center text-[11px] text-muted">
         For authorized recipients only. Materials are confidential.
       </footer>
     </div>

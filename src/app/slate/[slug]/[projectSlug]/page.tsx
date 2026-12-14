@@ -117,13 +117,11 @@ export default async function SlateFilmPage({
         hasPoster={Boolean(project.posterKey)}
         hasPosterVideo={Boolean(project.posterVideoKey)}
       />
-      <div aria-hidden className="grain-overlay -z-10" />
-      <div aria-hidden className="vignette-overlay -z-10" />
       <header className="border-b border-border">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-5 py-6 sm:px-8">
           <Link
             href={`/slate/${slug}`}
-            className="text-xs text-muted hover:text-accent transition-colors"
+            className="text-xs text-muted hover:text-foreground transition-colors"
           >
             ← {slate.title}
           </Link>
@@ -248,9 +246,7 @@ export default async function SlateFilmPage({
                 >
                   <p className="font-medium">{member.name}</p>
                   {member.role && (
-                    <p className="mt-0.5 text-xs uppercase tracking-wide text-accent">
-                      {member.role}
-                    </p>
+                    <p className="label-caps mt-0.5 text-muted">{member.role}</p>
                   )}
                   {member.bio && (
                     <p className="mt-3 text-sm text-muted">{member.bio}</p>
