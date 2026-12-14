@@ -38,8 +38,6 @@ export default function DocumentSectionView({
 
   return (
     <div className="relative isolate flex flex-col gap-5">
-      <div aria-hidden className="grain-overlay -z-10" style={{ opacity: 0.025 }} />
-      <div aria-hidden className="vignette-overlay -z-10" style={{ opacity: 0.3 }} />
       {documents.length > 1 && (
         <div className="animate-fade-up flex flex-wrap gap-2">
           {documents.map((doc) => (
@@ -65,7 +63,7 @@ export default function DocumentSectionView({
         <h2 className="font-display text-2xl">{active.title}</h2>
         <button
           onClick={() => setDownloadTarget(active)}
-          className="rounded-md border border-border px-4 py-2 text-xs uppercase tracking-widest text-muted hover:border-accent hover:text-accent transition-colors"
+          className="label-caps rounded-md border border-border px-4 py-2 text-muted transition-colors hover:border-foreground/50 hover:text-foreground"
         >
           Email watermarked copy
         </button>

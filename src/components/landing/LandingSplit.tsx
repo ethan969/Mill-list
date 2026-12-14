@@ -39,7 +39,7 @@ export default function LandingSplit({
 
       <div className="flex flex-1 flex-col items-start justify-center px-8 py-16 text-left sm:px-14 md:py-24">
         <BrandMark project={project} className="animate-fade-up mb-6" />
-        <h1 className="animate-fade-up text-balance font-display text-4xl font-medium leading-tight sm:text-6xl">
+        <h1 className="animate-fade-up text-balance font-display text-5xl leading-[0.9] tracking-[-0.02em] sm:text-7xl">
           {project.title}
         </h1>
         {project.tagline && (
@@ -61,7 +61,7 @@ export default function LandingSplit({
           <PasswordGateForm slug={project.slug} />
         </div>
 
-        <p className="mt-16 text-[11px] text-muted/60">
+        <p className="mt-16 text-[11px] text-muted">
           For authorized recipients only. Materials are confidential.
         </p>
       </div>

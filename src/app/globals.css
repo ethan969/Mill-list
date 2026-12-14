@@ -120,53 +120,10 @@ body {
   animation: fade-up 0.5s ease-out both;
 }
 
-@keyframes kenburns {
-  from {
-    transform: scale(1.08) translateY(0);
-  }
-  to {
-    transform: scale(1.18) translateY(-1.5%);
-  }
-}
-
-.animate-kenburns {
-  animation: kenburns 22s ease-out forwards;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-up,
-  .animate-kenburns {
+  .animate-fade-up {
     animation: none;
   }
-}
-
-/* Legacy soft-focus backdrop treatment (blurred/darkened key art,
-   grain + radial vignette) — superseded by the sharp full-bleed +
-   directional darkening gradient in DESIGN.md §6. Kept defined (but
-   unused once each page is migrated) so pages not yet touched in the
-   page-by-page pass don't break; removed once nothing references it. */
-.grain-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
-}
-
-.vignette-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 55%, var(--background) 130%);
-  opacity: 0.6;
-}
-
-.text-shadow-hero {
-  text-shadow:
-    0 2px 28px rgba(0, 0, 0, 0.5),
-    0 1px 4px rgba(0, 0, 0, 0.65);
 }
 
 /* Directional darkening for full-bleed key art — darkest at the bottom

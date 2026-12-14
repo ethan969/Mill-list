@@ -1,5 +1,5 @@
 import PasswordGateForm from "@/components/PasswordGateForm";
-import BrandMark from "@/components/landing/BrandMark";
+import GateNav from "@/components/landing/GateNav";
 import PosterImage from "@/components/landing/PosterImage";
 import PosterVideo from "@/components/landing/PosterVideo";
 import type { LandingProject } from "@/components/landing/types";
@@ -10,7 +10,8 @@ export default function LandingFullBleed({
   project: LandingProject;
 }) {
   return (
-    <div className="relative isolate flex flex-1 flex-col justify-end">
+    <div className="relative isolate flex flex-1 flex-col justify-end overflow-hidden">
+      <GateNav project={project} />
       {(project.hasPosterVideo || project.hasPoster) && (
         <div className="absolute inset-0 -z-10">
           {project.hasPosterVideo ? (
@@ -25,13 +26,12 @@ export default function LandingFullBleed({
               className="h-full w-full object-cover"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
+          <div aria-hidden className="key-art-scrim" />
         </div>
       )}
 
       <div className="flex flex-col items-center px-6 pb-16 pt-40 text-center sm:pb-24">
-        <BrandMark project={project} className="animate-fade-up mb-5" />
-        <h1 className="animate-fade-up max-w-3xl text-balance font-display text-5xl font-medium leading-tight sm:text-7xl">
+        <h1 className="animate-fade-up max-w-4xl text-balance font-display text-display leading-[0.85] tracking-[-0.03em]">
           {project.title}
         </h1>
         {project.tagline && (
@@ -53,7 +53,7 @@ export default function LandingFullBleed({
           <PasswordGateForm slug={project.slug} />
         </div>
 
-        <p className="mt-10 text-[11px] text-muted/60">
+        <p className="mt-10 text-[11px] text-muted">
           For authorized recipients only. Materials are confidential.
         </p>
       </div>
