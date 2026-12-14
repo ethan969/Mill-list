@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { inputClass, Field, slugify } from "@/components/admin/FormField";
 import type { AdminProject } from "@/components/admin/types";
-import { THEMES, FONTS, getTheme } from "@/lib/themes";
 import { LANDING_LAYOUTS, ROOM_LAYOUTS } from "@/lib/layouts";
 import { uploadViaPresign } from "@/lib/client-upload";
 
@@ -36,9 +35,6 @@ export default function DetailsPanel({
   const [posterVideoVersion, setPosterVideoVersion] = useState(0);
   const [logoUploading, setLogoUploading] = useState(false);
   const [logoVersion, setLogoVersion] = useState(0);
-
-  const theme = getTheme(project.themeId);
-  const currentAccent = project.accentColor || theme.colors.accent;
 
   async function save(extra: Record<string, unknown> = {}) {
     setSaving(true);
@@ -184,7 +180,7 @@ export default function DetailsPanel({
     <div className="flex max-w-xl flex-col gap-8">
       <section className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs uppercase tracking-[0.2em] text-muted">
+          <h2 className="label-caps text-muted">
             Details
           </h2>
           <button
@@ -250,7 +246,7 @@ export default function DetailsPanel({
 
       <section className="flex flex-col gap-4 border-t border-border pt-6">
         <div>
-          <h2 className="text-xs uppercase tracking-[0.2em] text-muted">
+          <h2 className="label-caps text-muted">
             Slate film page
           </h2>
           <p className="mt-1 text-xs text-muted">
@@ -291,124 +287,7 @@ export default function DetailsPanel({
       </section>
 
       <section className="flex flex-col gap-3 border-t border-border pt-6">
-        <h2 className="text-xs uppercase tracking-[0.2em] text-muted">
-          Visual theme
-        </h2>
-        <p className="text-xs text-muted">
-          Pick the palette and titling font that fits this film. Applies
-          instantly to the landing page and data room.
-        </p>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {THEMES.map((t) => {
-            const active = t.id === project.themeId;
-            return (
-              <button
-                key={t.id}
-                onClick={() => save({ themeId: t.id })}
-                disabled={saving}
-                className={`flex flex-col gap-2 rounded-md border p-3 text-left transition-colors ${
-                  active
-                    ? "border-accent"
-                    : "border-border hover:border-muted"
-                }`}
-                style={{ background: t.colors.background }}
-              >
-                <div className="flex items-center gap-1.5">
-                  <span
-                    className="h-4 w-4 rounded-full border border-white/10"
-                    style={{ background: t.colors.accent }}
-                  />
-                  <span
-                    className="font-display text-sm"
-                    style={{ color: t.colors.foreground }}
-                  >
-                    Aa
-                  </span>
-                </div>
-                <span
-                  className="text-xs font-medium"
-                  style={{ color: t.colors.foreground }}
-                >
-                  {t.label}
-                </span>
-                <span
-                  className="text-[10px] leading-snug"
-                  style={{ color: t.colors.muted }}
-                >
-                  {t.description}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-2 flex items-center gap-3">
-          <label className="text-xs text-muted">Accent override</label>
-          <input
-            key={`${project.themeId}:${project.accentColor ?? ""}`}
-            type="color"
-            className="h-8 w-12 rounded border border-border bg-surface"
-            defaultValue={currentAccent}
-            onBlur={(e) => {
-              if (e.target.value !== currentAccent) {
-                save({ accentColor: e.target.value });
-              }
-            }}
-          />
-          {project.accentColor && (
-            <button
-              onClick={() => save({ accentColor: "" })}
-              className="text-xs text-muted hover:text-accent transition-colors"
-            >
-              Reset to theme default
-            </button>
-          )}
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-3 border-t border-border pt-6">
-        <h2 className="text-xs uppercase tracking-[0.2em] text-muted">
-          Titling font
-        </h2>
-        <p className="text-xs text-muted">
-          Overrides the theme&apos;s suggested font. Used for the film title
-          and section headings throughout.
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <button
-            onClick={() => save({ fontId: "" })}
-            disabled={saving}
-            className={`rounded-full border px-3 py-1.5 text-xs transition-colors ${
-              !project.fontId
-                ? "border-accent text-accent"
-                : "border-border text-muted hover:text-foreground"
-            }`}
-          >
-            Theme default ({theme.label})
-          </button>
-          {FONTS.map((f) => (
-            <button
-              key={f.id}
-              onClick={() => save({ fontId: f.id })}
-              disabled={saving}
-              style={{ fontFamily: `var(${f.fontVar})` }}
-              className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
-                project.fontId === f.id
-                  ? "border-accent text-accent"
-                  : "border-border text-foreground hover:border-muted"
-              }`}
-              title={f.description}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-3 border-t border-border pt-6">
-        <h2 className="text-xs uppercase tracking-[0.2em] text-muted">
-          Landing page layout
-        </h2>
+        <h2 className="label-caps text-muted">Landing page layout</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {LANDING_LAYOUTS.map((l) => {
             const active = l.id === project.landingLayout;
@@ -435,7 +314,7 @@ export default function DetailsPanel({
       </section>
 
       <section className="flex flex-col gap-3 border-t border-border pt-6">
-        <h2 className="text-xs uppercase tracking-[0.2em] text-muted">
+        <h2 className="label-caps text-muted">
           Data room navigation
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -464,7 +343,7 @@ export default function DetailsPanel({
       </section>
 
       <section className="flex flex-col gap-3 border-t border-border pt-6">
-        <h2 className="text-xs uppercase tracking-[0.2em] text-muted">
+        <h2 className="label-caps text-muted">
           Publish
         </h2>
         <div className="flex items-center justify-between rounded-md border border-border bg-surface px-4 py-3">
@@ -488,7 +367,7 @@ export default function DetailsPanel({
       </section>
 
       <section className="flex flex-col gap-3 border-t border-border pt-6">
-        <h2 className="text-xs uppercase tracking-[0.2em] text-muted">
+        <h2 className="label-caps text-muted">
           Data room password
         </h2>
         <div className="flex gap-2">
@@ -530,7 +409,7 @@ export default function DetailsPanel({
       </section>
 
       <section className="flex flex-col gap-3 border-t border-border pt-6">
-        <h2 className="text-xs uppercase tracking-[0.2em] text-muted">
+        <h2 className="label-caps text-muted">
           Logo
         </h2>
         <p className="text-xs text-muted">
@@ -560,7 +439,7 @@ export default function DetailsPanel({
       </section>
 
       <section className="flex flex-col gap-3 border-t border-border pt-6">
-        <h2 className="text-xs uppercase tracking-[0.2em] text-muted">
+        <h2 className="label-caps text-muted">
           Landing page poster
         </h2>
         {project.posterKey && (
@@ -586,7 +465,7 @@ export default function DetailsPanel({
       </section>
 
       <section className="flex flex-col gap-3 border-t border-border pt-6">
-        <h2 className="text-xs uppercase tracking-[0.2em] text-muted">
+        <h2 className="label-caps text-muted">
           Landing page video
         </h2>
         <p className="text-xs text-muted">

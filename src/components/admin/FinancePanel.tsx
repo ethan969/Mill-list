@@ -251,7 +251,7 @@ export default function FinancePanel({
 
       <section className="flex flex-col gap-4 border-t border-border pt-6">
         <div>
-          <h3 className="text-xs uppercase tracking-[0.2em] text-muted">
+          <h3 className="label-caps text-muted">
             Capital stack
           </h3>
           <p className="mt-1 text-xs text-muted">
@@ -406,7 +406,7 @@ function Stat({
 }) {
   return (
     <div className="rounded-md border border-border bg-surface p-3">
-      <p className="text-[10px] uppercase tracking-[0.15em] text-muted">{label}</p>
+      <p className="label-caps text-muted">{label}</p>
       <p className="mt-1 text-sm">
         {typeof value === "number" ? `${symbol}${formatMoneyMinorToMajor(value)}` : value}
       </p>

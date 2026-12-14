@@ -20,7 +20,7 @@ export function Field({
 }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-[11px] uppercase tracking-[0.15em] text-muted">
+      <span className="label-caps text-muted">
         {label}
       </span>
       {children}

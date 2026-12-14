@@ -70,7 +70,7 @@ export default function AboutPanel({
       </Field>
 
       <div>
-        <p className="text-[11px] uppercase tracking-[0.15em] text-muted">
+        <p className="label-caps text-muted">
           Team
         </p>
         <div className="mt-3 flex flex-col gap-4">

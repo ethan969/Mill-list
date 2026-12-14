@@ -69,7 +69,7 @@ export default function FxRatesClient({
         className="mt-6 flex flex-col gap-3 rounded-lg border border-border bg-surface p-5 sm:flex-row sm:items-end sm:flex-wrap"
       >
         <label className="flex flex-col gap-1.5">
-          <span className="text-[11px] uppercase tracking-[0.15em] text-muted">
+          <span className="label-caps text-muted">
             From
           </span>
           <select
@@ -85,7 +85,7 @@ export default function FxRatesClient({
           </select>
         </label>
         <label className="flex flex-col gap-1.5">
-          <span className="text-[11px] uppercase tracking-[0.15em] text-muted">
+          <span className="label-caps text-muted">
             To
           </span>
           <select
@@ -101,7 +101,7 @@ export default function FxRatesClient({
           </select>
         </label>
         <label className="flex flex-1 flex-col gap-1.5">
-          <span className="text-[11px] uppercase tracking-[0.15em] text-muted">
+          <span className="label-caps text-muted">
             Rate
           </span>
           <input
@@ -114,7 +114,7 @@ export default function FxRatesClient({
           />
         </label>
         <label className="flex flex-col gap-1.5">
-          <span className="text-[11px] uppercase tracking-[0.15em] text-muted">
+          <span className="label-caps text-muted">
             As of
           </span>
           <input

@@ -75,8 +75,14 @@
   --radius-lg: 14px;
 }
 
-* {
-  border-color: var(--border);
+/* In @layer base (not bare CSS) so an explicit border-color utility like
+   border-transparent or border-white/10 — in @layer utilities, which
+   always wins over @layer base regardless of specificity — still
+   overrides this default for elements that set one. */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
 }
 
 body {

@@ -25,37 +25,37 @@ export default function AdminHeader() {
     <header className="border-b border-border">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <div className="flex items-center gap-6">
-          <Link href="/admin" className="font-display text-lg tracking-wide">
+          <Link href="/admin" className="label-caps text-foreground">
             Admin
           </Link>
-          <nav className="flex items-center gap-4 text-xs uppercase tracking-widest">
+          <nav className="flex items-center gap-4">
             <Link
               href="/admin"
-              className={
+              className={`label-caps border-b pb-0.5 transition-colors ${
                 pathname === "/admin"
-                  ? "text-accent"
-                  : "text-muted hover:text-accent transition-colors"
-              }
+                  ? "border-foreground/40 text-foreground"
+                  : "border-transparent text-muted hover:text-foreground"
+              }`}
             >
               Projects
             </Link>
             <Link
               href="/admin/slates"
-              className={
+              className={`label-caps border-b pb-0.5 transition-colors ${
                 pathname.startsWith("/admin/slates")
-                  ? "text-accent"
-                  : "text-muted hover:text-accent transition-colors"
-              }
+                  ? "border-foreground/40 text-foreground"
+                  : "border-transparent text-muted hover:text-foreground"
+              }`}
             >
               Slates
             </Link>
             <Link
               href="/admin/fx-rates"
-              className={
+              className={`label-caps border-b pb-0.5 transition-colors ${
                 pathname.startsWith("/admin/fx-rates")
-                  ? "text-accent"
-                  : "text-muted hover:text-accent transition-colors"
-              }
+                  ? "border-foreground/40 text-foreground"
+                  : "border-transparent text-muted hover:text-foreground"
+              }`}
             >
               FX Rates
             </Link>
@@ -63,7 +63,7 @@ export default function AdminHeader() {
         </div>
         <button
           onClick={handleSignOut}
-          className="text-[11px] uppercase tracking-widest text-muted hover:text-accent transition-colors"
+          className="label-caps text-muted transition-colors hover:text-foreground"
         >
           Sign out
         </button>

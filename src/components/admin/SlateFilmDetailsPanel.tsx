@@ -125,7 +125,7 @@ export default function SlateFilmDetailsPanel({
 
       <section className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs uppercase tracking-[0.2em] text-muted">
+          <h3 className="label-caps text-muted">
             Pitch details
           </h3>
           <button
@@ -170,7 +170,7 @@ export default function SlateFilmDetailsPanel({
       </section>
 
       <section className="flex flex-col gap-3 border-t border-border pt-6">
-        <h3 className="text-xs uppercase tracking-[0.2em] text-muted">Team</h3>
+        <h3 className="label-caps text-muted">Team</h3>
         <div className="flex flex-col gap-4">
           {team.map((member, i) => (
             <div

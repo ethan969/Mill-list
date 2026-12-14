@@ -123,7 +123,7 @@ export default function DocumentsPanel({
         onSubmit={handleUpload}
         className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-5"
       >
-        <p className="text-xs uppercase tracking-[0.2em] text-muted">
+        <p className="label-caps text-muted">
           Upload PDF
         </p>
         <Field label="Display title" hint="Defaults to the file name">
