@@ -29,7 +29,7 @@ export async function POST(
 
   const project = await prisma.project.findUnique({
     where: { id: parsed.data.projectId },
-    select: { id: true },
+    select: { id: true, slug: true, title: true, productionCompany: true },
   });
   if (!project) {
     return NextResponse.json({ error: "That project doesn't exist." }, { status: 404 });
@@ -52,18 +52,22 @@ export async function POST(
     _max: { order: true },
   });
 
+  // No `include: { project: ... }` here — that relation joins on the
+  // composite (projectId, companyId) FK, and companyId is still nullable
+  // pre-backfill (see schema.prisma), so it would silently come back null
+  // whenever this new row's companyId doesn't exactly equal the project's
+  // (including both being null, since NULL never equals NULL in SQL).
+  // `project` was already fetched directly above, so it's attached here
+  // instead.
   const membership = await prisma.slateProject.create({
     data: {
       slateId: id,
       projectId: project.id,
       order: (maxOrder._max.order ?? -1) + 1,
     },
-    include: {
-      project: { select: { id: true, slug: true, title: true, productionCompany: true } },
-    },
   });
 
-  return NextResponse.json({ membership }, { status: 201 });
+  return NextResponse.json({ membership: { ...membership, project } }, { status: 201 });
 }
 
 // Reorders the slate's films. Body: { order: string[] } — an array of

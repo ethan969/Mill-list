@@ -17,12 +17,21 @@ export default async function ProjectEditPage({
       documents: { orderBy: { order: "asc" } },
       gallery: { orderBy: { order: "asc" } },
       references: { orderBy: { order: "asc" } },
-      financeSources: { orderBy: { order: "asc" } },
       _count: { select: { downloads: true } },
     },
   });
 
   if (!project) notFound();
+
+  // Queried directly by projectId rather than through the Project.financeSources
+  // relation — that relation joins on the composite (projectId, companyId) FK,
+  // and companyId is still nullable pre-backfill (see schema.prisma), so the
+  // nested relation silently returns zero rows whenever a project's companyId
+  // is null (NULL never equals NULL in SQL). A direct findMany isn't affected.
+  const financeSources = await prisma.financeSource.findMany({
+    where: { projectId: id },
+    orderBy: { order: "asc" },
+  });
 
   const initialProject: AdminProject = {
     id: project.id,
@@ -76,7 +85,7 @@ export default async function ProjectEditPage({
     financeUpdatedAt: project.financeUpdatedAt
       ? project.financeUpdatedAt.toISOString()
       : null,
-    financeSources: project.financeSources.map((s) => ({
+    financeSources: financeSources.map((s) => ({
       id: s.id,
       name: s.name,
       type: s.type,

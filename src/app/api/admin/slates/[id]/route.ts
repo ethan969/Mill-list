@@ -17,12 +17,6 @@ export async function GET(
     where: { id },
     include: {
       documents: { orderBy: { order: "asc" } },
-      projects: {
-        orderBy: { order: "asc" },
-        include: {
-          project: { select: { id: true, slug: true, title: true, productionCompany: true } },
-        },
-      },
     },
   });
 
@@ -30,7 +24,27 @@ export async function GET(
     return NextResponse.json({ error: "Not found." }, { status: 404 });
   }
 
-  return NextResponse.json({ slate });
+  // Membership rows queried directly by slateId, and member projects
+  // directly by id — never through Slate.projects/SlateProject.project's
+  // nested relation selects, which join on a composite (slateId/projectId,
+  // companyId) FK. companyId is still nullable pre-backfill (see
+  // schema.prisma), so those nested selects silently return zero rows
+  // whenever it's null (NULL never equals NULL in SQL); a direct findMany
+  // by the plain scalar FK isn't affected.
+  const memberships = await prisma.slateProject.findMany({
+    where: { slateId: id },
+    orderBy: { order: "asc" },
+  });
+  const memberProjects = await prisma.project.findMany({
+    where: { id: { in: memberships.map((m) => m.projectId) } },
+    select: { id: true, slug: true, title: true, productionCompany: true },
+  });
+  const projectById = new Map(memberProjects.map((p) => [p.id, p]));
+  const projects = memberships
+    .filter((m) => projectById.has(m.projectId))
+    .map((m) => ({ ...m, project: projectById.get(m.projectId)! }));
+
+  return NextResponse.json({ slate: { ...slate, projects } });
 }
 
 export async function PATCH(

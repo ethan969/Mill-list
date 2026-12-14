@@ -53,7 +53,7 @@ export default async function SlateFilmPage({
   const { slug, projectSlug } = await params;
   const { projectId } = await requireSlateFilmAccess(slug, projectSlug);
 
-  const [slate, project, deck] = await Promise.all([
+  const [slate, project, deck, financeSources] = await Promise.all([
     prisma.slate.findUnique({ where: { slug }, select: { title: true } }),
     prisma.project.findUnique({
       where: { id: projectId },
@@ -75,13 +75,21 @@ export default async function SlateFilmPage({
         equitySought: true,
         minimumTicket: true,
         financeUpdatedAt: true,
-        financeSources: { select: { amount: true, status: true } },
       },
     }),
     prisma.document.findFirst({
       where: { projectId, section: "CREATIVE_DECK" },
       orderBy: { order: "asc" },
       select: { id: true, title: true, pageCount: true, pageWidth: true, pageHeight: true },
+    }),
+    // Queried directly by projectId rather than through the Project.financeSources
+    // relation — that relation joins on the composite (projectId, companyId) FK,
+    // and companyId is still nullable pre-backfill (see schema.prisma), so the
+    // nested relation silently returns zero rows whenever a project's companyId
+    // is null (NULL never equals NULL in SQL). A direct findMany isn't affected.
+    prisma.financeSource.findMany({
+      where: { projectId },
+      select: { amount: true, status: true },
     }),
   ]);
 
@@ -99,7 +107,7 @@ export default async function SlateFilmPage({
   const finance = calculateFilmFinance(
     project.currency,
     project.grossBudget !== null ? Number(project.grossBudget) : null,
-    project.financeSources.map((s) => ({ amount: Number(s.amount), status: s.status }))
+    financeSources.map((s) => ({ amount: Number(s.amount), status: s.status }))
   );
   const currencySymbol = project.currency
     ? CURRENCY_SYMBOLS[project.currency as CurrencyOption]

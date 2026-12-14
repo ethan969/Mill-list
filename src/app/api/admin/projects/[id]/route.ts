@@ -48,7 +48,6 @@ export async function GET(
       documents: { orderBy: { order: "asc" } },
       gallery: { orderBy: { order: "asc" } },
       references: { orderBy: { order: "asc" } },
-      financeSources: { orderBy: { order: "asc" } },
       _count: { select: { downloads: true } },
     },
   });
@@ -57,7 +56,19 @@ export async function GET(
     return NextResponse.json({ error: "Not found." }, { status: 404 });
   }
 
-  return NextResponse.json({ project: serializeProject(project) });
+  // Queried directly by projectId rather than through the Project.financeSources
+  // relation — that relation joins on the composite (projectId, companyId) FK,
+  // and companyId is still nullable pre-backfill (see schema.prisma), so the
+  // nested relation silently returns zero rows whenever a project's companyId
+  // is null (NULL never equals NULL in SQL). A direct findMany isn't affected.
+  const financeSources = await prisma.financeSource.findMany({
+    where: { projectId: id },
+    orderBy: { order: "asc" },
+  });
+
+  return NextResponse.json({
+    project: serializeProject({ ...project, financeSources }),
+  });
 }
 
 export async function PATCH(

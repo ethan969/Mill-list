@@ -25,10 +25,19 @@ export default async function FinancePage({
       equitySought: true,
       minimumTicket: true,
       financeUpdatedAt: true,
-      financeSources: { select: { amount: true, status: true } },
     },
   });
   if (!project) notFound();
+
+  // Queried directly by projectId rather than through the Project.financeSources
+  // relation — that relation joins on the composite (projectId, companyId) FK,
+  // and companyId is still nullable pre-backfill (see schema.prisma), so the
+  // nested relation silently returns zero rows whenever a project's companyId
+  // is null (NULL never equals NULL in SQL). A direct findMany isn't affected.
+  const financeSources = await prisma.financeSource.findMany({
+    where: { projectId: project.id },
+    select: { amount: true, status: true },
+  });
 
   // Same calculation the slate film page uses for one film — no FX
   // conversion and no cross-film aggregation here, since this is always
@@ -36,7 +45,7 @@ export default async function FinancePage({
   const finance = calculateFilmFinance(
     project.currency,
     project.grossBudget !== null ? Number(project.grossBudget) : null,
-    project.financeSources.map((s) => ({ amount: Number(s.amount), status: s.status }))
+    financeSources.map((s) => ({ amount: Number(s.amount), status: s.status }))
   );
 
   if (!finance) {
