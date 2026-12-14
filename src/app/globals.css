@@ -1,35 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b0b0c;
-  --surface: #141416;
-  --surface-raised: #1c1c1f;
-  --border: #2a2a2e;
-  --foreground: #ede9e3;
-  --muted: #a3a29b;
-  --accent: #c8a96a;
-  --accent-foreground: #14120a;
+  /* Base surfaces — strictly monochrome, no accent hue anywhere.
+     See DESIGN.md §2. */
+  --background: #0a0a0a;
+  --surface: #0a0a0a;
+  --surface-raised: #121212;
+  --surface-light: #f2f0ec;
+  --ink-on-light: #0a0a0a;
+
+  /* Opacity ramp (rendered over the opaque --background, so these
+     composite to solid blended colors, not visible transparency). */
+  --foreground: rgba(242, 240, 236, 0.92); /* primary text */
+  --muted: rgba(242, 240, 236, 0.6); /* secondary text */
+  --tertiary: rgba(242, 240, 236, 0.4); /* tertiary / metadata text */
+  --border: rgba(242, 240, 236, 0.12); /* the one hairline weight, everywhere */
+
+  /* "Accent" is repointed from a brand hue to a solid ink fill, not
+     deleted — every existing bg-accent/text-accent/border-accent usage
+     (buttons, active states, hover) becomes monochrome automatically
+     without per-component edits. A few places (nav CTA) override this
+     locally to stay outline-only per DESIGN.md §8. */
+  --accent: #f2f0ec;
+  --accent-foreground: #0a0a0a;
+
+  /* Kept as the one semantic exception — error/destructive state, not
+     a brand accent. DESIGN.md doesn't ask for this to change. */
   --danger: #c1553d;
 
-  /* Type scale — large financial figures and small uppercase labels, used
-     across every theme regardless of accent color. */
-  --text-figure-xl: clamp(2.5rem, 5vw, 4.5rem);
-  --text-figure-lg: clamp(1.75rem, 3vw, 2.5rem);
+  /* Type scale — intentionally bimodal, no intermediate heading sizes.
+     See DESIGN.md §3. */
+  --text-display: clamp(3.5rem, 15vw, 12rem);
+  --text-section: clamp(1.75rem, 4vw, 3rem);
   --text-label: 0.6875rem;
-  --tracking-label: 0.15em;
+  --tracking-label: 0.12em;
 
-  /* Spacing/radii/shadow tokens, consolidating values previously hardcoded
-     inline across admin/room components. */
-  --radius-card: 0.5rem;
-  --radius-pill: 9999px;
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-raised: 0 20px 40px -16px rgba(0, 0, 0, 0.55);
+  /* The one display font, fixed app-wide (no more per-project swap —
+     see ThemeWrapper). */
+  --font-display: var(--font-bebas);
 
-  /* Motion durations/easings. Mirrored as plain JS numbers in
-     src/lib/motion-tokens.ts for use with the `motion` library, since a
-     JS animation library's numeric props can't read a CSS custom
-     property without an extra getComputedStyle call — keep both in sync
-     by hand when either changes. */
+  /* Motion durations/easings — unchanged by this pass. Mirrored as
+     plain JS numbers in src/lib/motion-tokens.ts. */
   --duration-fast: 150ms;
   --duration-base: 300ms;
   --duration-slow: 500ms;
@@ -42,15 +53,26 @@
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
+  --color-surface-light: var(--surface-light);
+  --color-ink-on-light: var(--ink-on-light);
   --color-border: var(--border);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
+  --color-tertiary: var(--tertiary);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-danger: var(--danger);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
-  --font-figure: var(--font-fraunces);
+  --text-display: var(--text-display);
+  --text-section: var(--text-section);
+  --text-label: var(--text-label);
+  --tracking-label: var(--tracking-label);
+  /* Overrides Tailwind's default rounded-lg — the single "outer frame"
+     radius used by every card/panel in the system (DESIGN.md §5). Every
+     existing `rounded-lg` instance across the app picks this up with
+     zero per-component edits. */
+  --radius-lg: 14px;
 }
 
 * {
@@ -112,8 +134,11 @@ body {
   }
 }
 
-/* Subtle film-grain texture, layered over hero imagery so flat gradients
-   never look like a plain color wash. */
+/* Legacy soft-focus backdrop treatment (blurred/darkened key art,
+   grain + radial vignette) — superseded by the sharp full-bleed +
+   directional darkening gradient in DESIGN.md §6. Kept defined (but
+   unused once each page is migrated) so pages not yet touched in the
+   page-by-page pass don't break; removed once nothing references it. */
 .grain-overlay {
   position: absolute;
   inset: 0;
@@ -124,9 +149,6 @@ body {
   background-size: 160px 160px;
 }
 
-/* Darkens toward each theme's own background color (not a hardcoded
-   black), so it reads correctly against both dark themes and the one
-   light theme (paper-ink). */
 .vignette-overlay {
   position: absolute;
   inset: 0;
@@ -141,6 +163,16 @@ body {
     0 1px 4px rgba(0, 0, 0, 0.65);
 }
 
+/* New directional darkening gradient for full-bleed key art — sharp
+   image, darkest at the bottom where text sits, clear at the top.
+   DESIGN.md §6. Monochrome: uses --background, never a new hue. */
+.key-art-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, var(--background) 0%, transparent 55%);
+}
+
 /* react-pdf text/annotation layers */
 .react-pdf__Page {
   display: flex;
@@ -151,7 +183,6 @@ body {
   border-radius: 4px;
   max-width: 100%;
   height: auto !important;
-  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
 }
 
 .react-pdf__Page__textContent,

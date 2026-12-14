@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
-import { body, DEFAULT_DISPLAY_FONT_VARIABLE, fraunces } from "@/lib/loaded-fonts";
+import { body, bebas } from "@/lib/loaded-fonts";
 import "./globals.css";
 
-// Only the body font and the default theme's display font are applied
-// globally here. The other five curated display fonts (src/lib/themes.ts)
-// are still instantiated (next/font requires that at module scope, via
-// src/lib/loaded-fonts.ts) but only ever get applied per-project by
-// ThemeWrapper — see that component for why.
 const siteName = process.env.SITE_NAME || "Mill List";
 
 export const metadata: Metadata = {
@@ -20,14 +15,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${body.variable} ${DEFAULT_DISPLAY_FONT_VARIABLE} ${fraunces.variable} h-full antialiased`}
-    >
-      <body
-        className="min-h-full flex flex-col bg-background text-foreground font-sans"
-        style={{ "--font-display": "var(--font-cormorant)" } as React.CSSProperties}
-      >
+    <html lang="en" className={`${body.variable} ${bebas.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         {children}
       </body>
     </html>
