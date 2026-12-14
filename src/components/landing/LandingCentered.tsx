@@ -1,5 +1,5 @@
 import PasswordGateForm from "@/components/PasswordGateForm";
-import BrandMark from "@/components/landing/BrandMark";
+import GateNav from "@/components/landing/GateNav";
 import PosterImage from "@/components/landing/PosterImage";
 import PosterVideo from "@/components/landing/PosterVideo";
 import type { LandingProject } from "@/components/landing/types";
@@ -13,62 +13,47 @@ export default function LandingCentered({
 
   return (
     <div className="relative isolate flex flex-1 flex-col overflow-hidden">
+      <GateNav project={project} />
+
       {hasBackgroundArt && (
         <div className="absolute inset-0 -z-20 overflow-hidden">
           {project.hasPosterVideo ? (
-            <PosterVideo
-              slug={project.slug}
-              className="h-full w-full object-cover opacity-60"
-            />
+            <PosterVideo slug={project.slug} className="h-full w-full object-cover" />
           ) : (
             <PosterImage
               slug={project.slug}
               sizes="100vw"
-              className="animate-kenburns h-full w-full scale-110 object-cover opacity-60"
+              className="h-full w-full object-cover"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-b from-background/35 via-background/55 to-background" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/45" />
+          <div aria-hidden className="key-art-scrim" />
         </div>
       )}
-      <div aria-hidden className="grain-overlay -z-10" />
 
-      <div className="flex flex-1 flex-col items-center justify-center px-6 py-24 text-center">
-        <BrandMark project={project} className="animate-fade-up mb-7" />
-        <div
-          className="animate-fade-up h-px w-10 bg-accent/70"
-          style={{ animationDelay: "0.08s" }}
-        />
-        <h1
-          className={`animate-fade-up mt-7 max-w-4xl text-balance font-display text-6xl font-medium leading-[0.95] tracking-tight sm:text-8xl ${
-            hasBackgroundArt ? "text-shadow-hero" : ""
-          }`}
-        >
+      <div className="flex flex-1 flex-col items-center justify-end px-6 pb-20 pt-32 text-center sm:pb-24">
+        <h1 className="animate-fade-up max-w-5xl text-balance font-display text-display leading-[0.85] tracking-[-0.03em]">
           {project.title}
         </h1>
         {project.tagline && (
           <p
-            className={`animate-fade-up mt-7 max-w-xl text-balance text-base text-muted sm:text-lg ${
-              hasBackgroundArt ? "text-shadow-hero" : ""
-            }`}
-            style={{ animationDelay: "0.16s" }}
+            className="animate-fade-up mt-7 max-w-xl text-balance text-base text-muted sm:text-lg"
+            style={{ animationDelay: "0.1s" }}
           >
             {project.tagline}
           </p>
         )}
 
         <div
-          className="animate-fade-up mt-16 flex flex-col items-center rounded-xl border border-border/60 bg-surface/50 px-8 py-7 backdrop-blur-sm"
-          style={{ animationDelay: "0.24s" }}
+          id="access"
+          className="animate-fade-up mt-14 flex scroll-mt-24 flex-col items-center rounded-lg border border-border bg-surface/90 px-8 py-7"
+          style={{ animationDelay: "0.18s" }}
         >
-          <p className="label-caps mb-5 text-muted">
-            Private Data Room
-          </p>
+          <p className="label-caps mb-5 text-muted">Private Data Room</p>
           <PasswordGateForm slug={project.slug} />
         </div>
       </div>
 
-      <footer className="relative border-t border-border/30 pb-8 pt-6 text-center text-[11px] tracking-wide text-muted/70">
+      <footer className="relative border-t border-border pb-8 pt-6 text-center text-[11px] tracking-wide text-muted">
         For authorized recipients only. Materials are confidential.
       </footer>
     </div>

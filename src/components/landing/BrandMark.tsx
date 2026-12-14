@@ -20,9 +20,7 @@ export default function BrandMark({
     );
   }
   return (
-    <p
-      className={`font-display text-sm tracking-[0.35em] text-muted uppercase ${className ?? ""}`}
-    >
+    <p className={`label-caps text-muted ${className ?? ""}`}>
       {project.productionCompany}
     </p>
   );

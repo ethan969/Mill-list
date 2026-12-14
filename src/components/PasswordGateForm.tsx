@@ -50,7 +50,7 @@ export default function PasswordGateForm({
       <label htmlFor="password" className="label-caps mb-2 block text-muted">
         Enter password
       </label>
-      <div className="flex items-center gap-1 rounded-full border border-border bg-surface/80 p-1 pl-4 shadow-lg shadow-black/20 transition-colors focus-within:border-accent">
+      <div className="flex items-center gap-1 rounded-full border border-border bg-surface/80 p-1 pl-4 transition-colors focus-within:border-accent">
         <input
           id="password"
           type="password"
