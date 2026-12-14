@@ -6,6 +6,7 @@ import {
   Libre_Baskerville,
   DM_Serif_Display,
   Bebas_Neue,
+  Fraunces,
 } from "next/font/google";
 
 // next/font must be called at module scope, so all seven fonts have to be
@@ -54,6 +55,17 @@ const bebas = Bebas_Neue({
   variable: "--font-bebas",
   subsets: ["latin"],
   weight: ["400"],
+  preload: false,
+});
+
+// Not part of the theme/font-picker system (DISPLAY_FONT_VARIABLES/FONTS
+// below) — this is the one universal, theme-independent display font, used
+// only for large financial figures via the `font-figure` utility. Applied
+// globally in layout.tsx rather than gated behind ThemeWrapper.
+export const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
   preload: false,
 });
 

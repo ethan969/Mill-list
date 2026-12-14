@@ -4,6 +4,14 @@ import type { GalleryItemType } from "@prisma/client";
 
 export async function createGalleryItemRecord(params: {
   projectId: string;
+  /// Must match the project's own companyId — GalleryItem's composite FK
+  /// (projectId, companyId) makes a mismatch physically unrepresentable
+  /// at the database level (see tenant-db.test.ts), but Postgres's
+  /// MATCH SIMPLE leaves that FK unenforced when companyId is null, so
+  /// omitting it here would silently create a row whose `project`
+  /// relation never resolves (the public gallery file route reads
+  /// through that relation and would 404 for such a row).
+  companyId: string | null;
   type: GalleryItemType;
   fileName: string;
   mimeType: string;
@@ -18,6 +26,7 @@ export async function createGalleryItemRecord(params: {
   return prisma.galleryItem.create({
     data: {
       projectId: params.projectId,
+      companyId: params.companyId,
       type: params.type,
       fileKey: params.fileKey,
       fileName: params.fileName,

@@ -4,9 +4,9 @@ import { getRoomAvailability, firstAvailableSection } from "@/lib/room-availabil
 import { requireRoomAccess } from "@/lib/require-room-access";
 import EmptyState from "@/components/EmptyState";
 import CapitalStackChart from "@/components/slate/CapitalStackChart";
+import FinanceStat from "@/components/FinanceStat";
 import { calculateFilmFinance } from "@/lib/finance";
 import { CURRENCY_SYMBOLS, type CurrencyOption } from "@/lib/finance-options";
-import { formatMoneyMinorToMajor } from "@/lib/money";
 
 export default async function FinancePage({
   params,
@@ -50,36 +50,39 @@ export default async function FinancePage({
     : "";
 
   return (
-    <div className="rounded-lg border border-border bg-surface p-5 sm:p-6">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <div>
+      <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
         {finance.budget !== null && (
           <FinanceStat
             label="Budget"
-            value={`${currencySymbol}${formatMoneyMinorToMajor(finance.budget)}`}
+            numericValue={finance.budget}
+            kind="money"
+            currencySymbol={currencySymbol}
           />
         )}
-        <FinanceStat
-          label="% financed"
-          value={
-            finance.percentFinanced !== null
-              ? `${finance.percentFinanced.toFixed(1)}%`
-              : "—"
-          }
-        />
+        {finance.percentFinanced !== null ? (
+          <FinanceStat label="% financed" numericValue={finance.percentFinanced} kind="percent" />
+        ) : (
+          <FinanceStat label="% financed" value="—" />
+        )}
         {project.equitySought !== null && (
           <FinanceStat
             label="Equity sought"
-            value={`${currencySymbol}${formatMoneyMinorToMajor(Number(project.equitySought))}`}
+            numericValue={Number(project.equitySought)}
+            kind="money"
+            currencySymbol={currencySymbol}
           />
         )}
-        <FinanceStat
-          label="Minimum ticket"
-          value={
-            project.minimumTicket !== null
-              ? `${currencySymbol}${formatMoneyMinorToMajor(Number(project.minimumTicket))}`
-              : "Contact us"
-          }
-        />
+        {project.minimumTicket !== null ? (
+          <FinanceStat
+            label="Minimum ticket"
+            numericValue={Number(project.minimumTicket)}
+            kind="money"
+            currencySymbol={currencySymbol}
+          />
+        ) : (
+          <FinanceStat label="Minimum ticket" value="Contact us" />
+        )}
       </div>
       <div className="mt-5">
         <CapitalStackChart
@@ -100,15 +103,6 @@ export default async function FinancePage({
           })}
         </p>
       )}
-    </div>
-  );
-}
-
-function FinanceStat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-md border border-border bg-background/40 p-3">
-      <p className="text-[10px] uppercase tracking-[0.15em] text-muted">{label}</p>
-      <p className="mt-1 text-sm">{value}</p>
     </div>
   );
 }

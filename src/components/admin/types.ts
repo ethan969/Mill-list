@@ -10,7 +10,7 @@ export type AdminDocument = {
 
 export type AdminGalleryItem = {
   id: string;
-  type: "IMAGE" | "VIDEO";
+  type: "IMAGE" | "VIDEO" | "AUDIO";
   fileName: string;
   caption: string | null;
   order: number;

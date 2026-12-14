@@ -4,7 +4,7 @@ import { useState } from "react";
 
 type Item = {
   id: string;
-  type: "IMAGE" | "VIDEO";
+  type: "IMAGE" | "VIDEO" | "AUDIO";
   caption: string | null;
 };
 
@@ -28,13 +28,17 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
                 alt={item.caption ?? ""}
                 className="h-full w-full object-cover transition-transform group-hover:scale-105"
               />
-            ) : (
+            ) : item.type === "VIDEO" ? (
               <video
                 src={`/api/gallery/${item.id}/file`}
                 className="h-full w-full object-cover"
                 muted
                 playsInline
               />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-surface text-xs uppercase tracking-wide text-muted">
+                Audio
+              </div>
             )}
             {item.type === "VIDEO" && (
               <span className="absolute bottom-2 right-2 rounded bg-background/80 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted">
@@ -61,10 +65,17 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
                 alt={lightboxItem.caption ?? ""}
                 className="max-h-[80vh] w-auto rounded-lg"
               />
-            ) : (
+            ) : lightboxItem.type === "VIDEO" ? (
               <video
                 src={`/api/gallery/${lightboxItem.id}/file`}
                 className="max-h-[80vh] w-auto rounded-lg"
+                controls
+                autoPlay
+              />
+            ) : (
+              <audio
+                src={`/api/gallery/${lightboxItem.id}/file`}
+                className="w-full"
                 controls
                 autoPlay
               />

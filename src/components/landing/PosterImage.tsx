@@ -15,10 +15,14 @@ export default function PosterImage({
   slug,
   sizes,
   className,
+  priority = true,
 }: {
   slug: string;
   sizes: string;
   className?: string;
+  /** False for decorative/secondary uses (e.g. a blurred backdrop) that
+   *  must never compete with the page's real LCP candidate for priority. */
+  priority?: boolean;
 }) {
   const largest = POSTER_WIDTHS[POSTER_WIDTHS.length - 1]!;
 
@@ -40,7 +44,7 @@ export default function PosterImage({
         // This is the LCP candidate on every landing layout — load it
         // immediately rather than waiting for the browser's default
         // (lower) priority for images.
-        fetchPriority="high"
+        fetchPriority={priority ? "high" : "low"}
         decoding="async"
         className={className}
       />

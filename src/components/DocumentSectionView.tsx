@@ -37,9 +37,11 @@ export default function DocumentSectionView({
   if (!active) return null;
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="relative isolate flex flex-col gap-5">
+      <div aria-hidden className="grain-overlay -z-10" style={{ opacity: 0.025 }} />
+      <div aria-hidden className="vignette-overlay -z-10" style={{ opacity: 0.3 }} />
       {documents.length > 1 && (
-        <div className="flex flex-wrap gap-2">
+        <div className="animate-fade-up flex flex-wrap gap-2">
           {documents.map((doc) => (
             <button
               key={doc.id}
@@ -56,7 +58,10 @@ export default function DocumentSectionView({
         </div>
       )}
 
-      <div className="flex items-center justify-between">
+      <div
+        className="animate-fade-up flex items-center justify-between"
+        style={{ animationDelay: "0.08s" }}
+      >
         <h2 className="font-display text-2xl">{active.title}</h2>
         <button
           onClick={() => setDownloadTarget(active)}

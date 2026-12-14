@@ -133,7 +133,7 @@ export default function GalleryPanel({
           <input
             ref={fileInputRef}
             type="file"
-            accept="image/*,video/mp4,video/webm,video/quicktime"
+            accept="image/*,video/mp4,video/webm,video/quicktime,audio/mpeg,audio/wav,audio/ogg,audio/mp4"
             className="text-xs text-muted"
           />
           <input
@@ -180,7 +180,7 @@ export default function GalleryPanel({
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center text-xs text-muted">
-                    Video
+                    {item.type === "VIDEO" ? "Video" : "Audio"}
                   </div>
                 )}
                 <button

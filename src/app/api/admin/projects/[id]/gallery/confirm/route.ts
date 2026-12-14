@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth";
 import { headObject } from "@/lib/storage";
 import { createGalleryItemRecord } from "@/lib/gallery";
-import { GALLERY_MIME_TYPES } from "@/lib/upload-limits";
+import { GALLERY_MIME_TYPES, galleryItemTypeFromMime } from "@/lib/upload-limits";
 
 export async function POST(
   request: NextRequest,
@@ -40,10 +40,11 @@ export async function POST(
     );
   }
 
-  const type = contentType.startsWith("video/") ? "VIDEO" : "IMAGE";
+  const type = galleryItemTypeFromMime(contentType);
 
   const item = await createGalleryItemRecord({
     projectId: id,
+    companyId: project.companyId,
     type,
     fileName,
     mimeType: contentType,
