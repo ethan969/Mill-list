@@ -7,9 +7,12 @@ import type { AdminSlate } from "@/components/admin/types";
 export default function SlateDetailsPanel({
   slate,
   onUpdate,
+  appUrl,
 }: {
   slate: AdminSlate;
   onUpdate: (patch: Partial<AdminSlate>) => void;
+  /** The canonical public domain — see src/lib/site-url.ts. */
+  appUrl: string;
 }) {
   const [form, setForm] = useState({
     title: slate.title,
@@ -76,10 +79,7 @@ export default function SlateDetailsPanel({
     }
   }
 
-  const publicUrl =
-    typeof window !== "undefined"
-      ? `${window.location.origin}/slate/${form.slug}`
-      : `/slate/${form.slug}`;
+  const publicUrl = `${appUrl || (typeof window !== "undefined" ? window.location.origin : "")}/slate/${form.slug}`;
 
   return (
     <div className="flex max-w-xl flex-col gap-8">

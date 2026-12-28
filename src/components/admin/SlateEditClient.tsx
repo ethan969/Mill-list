@@ -13,8 +13,11 @@ const FILM_TAB_PREFIX = "film:";
 
 export default function SlateEditClient({
   initialSlate,
+  appUrl,
 }: {
   initialSlate: AdminSlate;
+  /** The canonical public domain — see src/lib/site-url.ts. */
+  appUrl: string;
 }) {
   const [slate, setSlate] = useState(initialSlate);
   const [tab, setTab] = useState("details");
@@ -54,7 +57,7 @@ export default function SlateEditClient({
         <div className="flex items-center gap-3">
           {slate.isPublished && (
             <a
-              href={`/slate/${slate.slug}`}
+              href={`${appUrl}/slate/${slate.slug}`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs text-muted hover:text-accent transition-colors"
@@ -122,7 +125,7 @@ export default function SlateEditClient({
 
       <div className="mt-8">
         {tab === "details" && (
-          <SlateDetailsPanel slate={slate} onUpdate={onUpdate} />
+          <SlateDetailsPanel slate={slate} onUpdate={onUpdate} appUrl={appUrl} />
         )}
         {tab === "films" && <SlateFilmsPanel slate={slate} onUpdate={onUpdate} />}
         {tab === "finance" && (

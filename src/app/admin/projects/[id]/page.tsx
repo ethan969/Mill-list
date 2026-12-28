@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import ProjectEditClient from "@/components/admin/ProjectEditClient";
 import type { AdminProject } from "@/components/admin/types";
 import { bigIntMinorToNumber } from "@/lib/money";
+import { getAppUrl } from "@/lib/site-url";
 
 export default async function ProjectEditPage({
   params,
@@ -98,5 +99,5 @@ export default async function ProjectEditPage({
     })),
   };
 
-  return <ProjectEditClient initialProject={initialProject} />;
+  return <ProjectEditClient initialProject={initialProject} appUrl={getAppUrl()} />;
 }

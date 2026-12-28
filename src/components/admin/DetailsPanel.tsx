@@ -9,9 +9,12 @@ import { uploadViaPresign } from "@/lib/client-upload";
 export default function DetailsPanel({
   project,
   onUpdate,
+  appUrl,
 }: {
   project: AdminProject;
   onUpdate: (patch: Partial<AdminProject>) => void;
+  /** The canonical public domain — see src/lib/site-url.ts. */
+  appUrl: string;
 }) {
   const [form, setForm] = useState({
     title: project.title,
@@ -171,10 +174,7 @@ export default function DetailsPanel({
     }
   }
 
-  const publicUrl =
-    typeof window !== "undefined"
-      ? `${window.location.origin}/${form.slug}`
-      : `/${form.slug}`;
+  const publicUrl = `${appUrl || (typeof window !== "undefined" ? window.location.origin : "")}/${form.slug}`;
 
   return (
     <div className="flex max-w-xl flex-col gap-8">

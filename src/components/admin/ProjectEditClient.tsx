@@ -23,8 +23,13 @@ const TABS = [
 
 export default function ProjectEditClient({
   initialProject,
+  appUrl,
 }: {
   initialProject: AdminProject;
+  /** The canonical public domain (e.g. the custom domain), not whatever
+   *  origin this admin page itself happens to be loaded from — see
+   *  src/lib/site-url.ts. */
+  appUrl: string;
 }) {
   const [project, setProject] = useState(initialProject);
   const [tab, setTab] = useState("details");
@@ -61,7 +66,7 @@ export default function ProjectEditClient({
         <div className="flex items-center gap-3">
           {project.isPublished && (
             <a
-              href={`/${project.slug}`}
+              href={`${appUrl}/${project.slug}`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs text-muted hover:text-accent transition-colors"
@@ -96,7 +101,7 @@ export default function ProjectEditClient({
 
       <div className="mt-8">
         {tab === "details" && (
-          <DetailsPanel project={project} onUpdate={onUpdate} />
+          <DetailsPanel project={project} onUpdate={onUpdate} appUrl={appUrl} />
         )}
         {section && (
           <DocumentsPanel

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import SlateEditClient from "@/components/admin/SlateEditClient";
 import type { AdminSlate } from "@/components/admin/types";
+import { getAppUrl } from "@/lib/site-url";
 
 export default async function SlateEditPage({
   params,
@@ -54,5 +55,5 @@ export default async function SlateEditPage({
     financeDisplayCurrency: slate.financeDisplayCurrency,
   };
 
-  return <SlateEditClient initialSlate={initialSlate} />;
+  return <SlateEditClient initialSlate={initialSlate} appUrl={getAppUrl()} />;
 }
