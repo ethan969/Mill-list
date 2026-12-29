@@ -95,6 +95,19 @@ body {
   color: var(--accent-foreground);
 }
 
+/* @layer base, same reasoning as the border-color default above: an
+   element that already manages its own focus treatment with an explicit
+   outline-none/outline-hidden utility (the admin form inputs' existing
+   outline-none + focus:border-accent pattern) keeps winning, since that
+   utility lives in @layer utilities. This only fills in the themed
+   default where nothing more specific already opted out of it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+}
+
 .text-balance {
   text-wrap: balance;
 }

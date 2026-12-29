@@ -21,7 +21,6 @@ export default function RoomSidebar({
   const pathname = usePathname();
   const router = useRouter();
   const items = ROOM_NAV.filter((item) => availability[item.slug]);
-  const isOverview = pathname === `/${slug}/room/overview`;
   // Below a 2-tab room (e.g. only "Overview" itself), silence here reads as
   // a broken or abandoned link rather than an early-stage room — see F11.
   const moreComing = items.length > 0 && items.length <= 2;
@@ -35,15 +34,13 @@ export default function RoomSidebar({
   return (
     <aside className="sticky top-0 flex h-screen w-56 shrink-0 flex-col justify-between border-r border-border px-5 py-6 sm:w-64">
       <div>
-        <h1
-          className={
-            logoUrl
-              ? "sr-only"
-              : isOverview
-                ? "font-display text-section leading-none text-foreground"
-                : "label-caps text-foreground"
-          }
-        >
+        {/*
+          No Overview hero-size escalation here (unlike RoomNav): a fixed
+          ~224-256px sidebar column has nowhere near a top-nav bar's width
+          to absorb Section-tier type, so a long title wraps to many lines
+          and dominates the whole sidebar instead of reading as a moment.
+        */}
+        <h1 className={logoUrl ? "sr-only" : "label-caps text-foreground"}>
           {title}
         </h1>
         {logoUrl && (

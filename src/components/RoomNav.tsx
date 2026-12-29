@@ -35,8 +35,8 @@ export default function RoomNav({
   return (
     <header className="sticky top-0 z-30 bg-background/70 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-4 sm:px-8">
-        <div className="flex items-center justify-between">
-          <div className="flex flex-col gap-0.5">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex min-w-0 flex-col gap-0.5">
             <h1
               className={
                 logoUrl
@@ -56,7 +56,7 @@ export default function RoomNav({
           </div>
           <button
             onClick={handleExit}
-            className="label-caps inline-flex min-h-11 items-center rounded-full border border-border px-4 text-muted transition-colors hover:border-foreground/50 hover:text-foreground"
+            className="label-caps inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-border px-4 text-muted transition-colors hover:border-foreground/50 hover:text-foreground"
           >
             Exit room
           </button>
