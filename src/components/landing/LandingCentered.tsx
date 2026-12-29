@@ -2,6 +2,8 @@ import PasswordGateForm from "@/components/PasswordGateForm";
 import GateNav from "@/components/landing/GateNav";
 import PosterImage from "@/components/landing/PosterImage";
 import PosterVideo from "@/components/landing/PosterVideo";
+import KeyArtFallback from "@/components/landing/KeyArtFallback";
+import ConfidentialityFooter from "@/components/landing/ConfidentialityFooter";
 import type { LandingProject } from "@/components/landing/types";
 
 export default function LandingCentered({
@@ -15,28 +17,32 @@ export default function LandingCentered({
     <div className="relative isolate flex flex-1 flex-col overflow-hidden">
       <GateNav project={project} />
 
-      {hasBackgroundArt && (
-        <div className="absolute inset-0 -z-20 overflow-hidden">
-          {project.hasPosterVideo ? (
-            <PosterVideo slug={project.slug} className="h-full w-full object-cover" />
-          ) : (
-            <PosterImage
-              slug={project.slug}
-              sizes="100vw"
-              className="h-full w-full object-cover"
-            />
-          )}
-          <div aria-hidden className="key-art-scrim" />
-        </div>
-      )}
+      <div className="absolute inset-0 -z-20 overflow-hidden">
+        {hasBackgroundArt ? (
+          <>
+            {project.hasPosterVideo ? (
+              <PosterVideo slug={project.slug} className="h-full w-full object-cover" />
+            ) : (
+              <PosterImage
+                slug={project.slug}
+                sizes="100vw"
+                className="h-full w-full object-cover"
+              />
+            )}
+            <div aria-hidden className="key-art-scrim" />
+          </>
+        ) : (
+          <KeyArtFallback productionCompany={project.productionCompany} position="top" />
+        )}
+      </div>
 
       <div className="flex flex-1 flex-col items-center justify-end px-6 pb-20 pt-32 text-center sm:pb-24">
-        <h1 className="animate-fade-up max-w-5xl text-balance font-display text-display leading-[0.85] tracking-[-0.03em]">
+        <h1 className="animate-fade-up line-clamp-3 max-w-5xl text-balance font-display text-display leading-[0.85] tracking-[-0.03em]">
           {project.title}
         </h1>
         {project.tagline && (
           <p
-            className="animate-fade-up mt-7 max-w-xl text-balance text-base text-muted sm:text-lg"
+            className="animate-fade-up mt-7 max-w-xl text-balance text-sm leading-relaxed text-muted"
             style={{ animationDelay: "0.1s" }}
           >
             {project.tagline}
@@ -53,9 +59,7 @@ export default function LandingCentered({
         </div>
       </div>
 
-      <footer className="relative border-t border-border pb-8 pt-6 text-center text-[11px] tracking-wide text-muted">
-        For authorized recipients only. Materials are confidential.
-      </footer>
+      <ConfidentialityFooter />
     </div>
   );
 }

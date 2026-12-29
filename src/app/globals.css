@@ -25,8 +25,11 @@
   --accent-foreground: #0a0a0a;
 
   /* Kept as the one semantic exception — error/destructive state, not
-     a brand accent. DESIGN.md doesn't ask for this to change. */
-  --danger: #c1553d;
+     a brand accent. DESIGN.md doesn't ask for this to change.
+     Lightened from #c1553d: that value measured ~4.37:1 on
+     --background, just under WCAG AA's 4.5:1 for normal text; this
+     measures ~5:1, same rust-red family. */
+  --danger: #cc5f45;
 
   /* Type scale — intentionally bimodal, no intermediate heading sizes.
      See DESIGN.md §3. */

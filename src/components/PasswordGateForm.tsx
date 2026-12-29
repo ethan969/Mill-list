@@ -50,21 +50,30 @@ export default function PasswordGateForm({
       <label htmlFor="password" className="label-caps mb-2 block text-muted">
         Enter password
       </label>
-      <div className="flex items-center gap-1 rounded-full border border-border bg-surface/80 p-1 pl-4 transition-colors focus-within:border-accent">
+      {/*
+        Both the input and button below set outline-none intentionally:
+        this is one rounded-full compound control, and the app-wide
+        themed :focus-visible ring (globals.css) would draw a sharp
+        rectangle poking out past the pill's curved edge on either
+        sub-control. The existing focus-within:border-accent on this
+        wrapper already brightens the whole pill on focus — the correct,
+        already-designed affordance for this specific control shape.
+      */}
+      <div className="flex items-center gap-1 rounded-full border border-border bg-surface/80 p-1.5 pl-4 transition-colors focus-within:border-accent">
         <input
           id="password"
           type="password"
           autoFocus
-          autoComplete="off"
+          autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="flex-1 bg-transparent py-2 text-sm text-foreground outline-none placeholder:text-muted/50"
+          className="min-h-11 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted"
           placeholder="••••••••"
         />
         <button
           type="submit"
           disabled={isPending || password.length === 0}
-          className="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-all disabled:opacity-40 disabled:hover:scale-100 hover:opacity-90 hover:scale-[1.03]"
+          className="inline-flex min-h-11 min-w-[88px] items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-accent-foreground outline-none transition-all disabled:opacity-40 disabled:hover:scale-100 hover:opacity-90 hover:scale-[1.03]"
         >
           {isPending ? "…" : "Enter"}
         </button>

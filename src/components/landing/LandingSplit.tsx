@@ -2,6 +2,8 @@ import PasswordGateForm from "@/components/PasswordGateForm";
 import BrandMark from "@/components/landing/BrandMark";
 import PosterImage from "@/components/landing/PosterImage";
 import PosterVideo from "@/components/landing/PosterVideo";
+import KeyArtFallback from "@/components/landing/KeyArtFallback";
+import ConfidentialityFooter from "@/components/landing/ConfidentialityFooter";
 import type { LandingProject } from "@/components/landing/types";
 
 export default function LandingSplit({
@@ -26,25 +28,21 @@ export default function LandingSplit({
                 className="h-full w-full object-cover"
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent md:bg-gradient-to-r" />
+            <div aria-hidden className="key-art-scrim" />
           </>
         ) : (
-          <div className="flex h-full w-full items-center justify-center">
-            <p className="font-display text-3xl text-muted">
-              {project.title}
-            </p>
-          </div>
+          <KeyArtFallback productionCompany={project.productionCompany} />
         )}
       </div>
 
       <div className="flex flex-1 flex-col items-start justify-center px-8 py-16 text-left sm:px-14 md:py-24">
         <BrandMark project={project} className="animate-fade-up mb-6" />
-        <h1 className="animate-fade-up text-balance font-display text-5xl leading-[0.9] tracking-[-0.02em] sm:text-7xl">
+        <h1 className="animate-fade-up line-clamp-2 text-balance font-display text-display leading-[0.85] tracking-[-0.03em]">
           {project.title}
         </h1>
         {project.tagline && (
           <p
-            className="animate-fade-up mt-6 max-w-md text-balance text-base text-muted"
+            className="animate-fade-up mt-6 max-w-md text-balance text-sm leading-relaxed text-muted"
             style={{ animationDelay: "0.16s" }}
           >
             {project.tagline}
@@ -52,7 +50,8 @@ export default function LandingSplit({
         )}
 
         <div
-          className="animate-fade-up mt-14 flex flex-col items-start"
+          id="access"
+          className="animate-fade-up mt-14 flex scroll-mt-24 flex-col items-start"
           style={{ animationDelay: "0.24s" }}
         >
           <p className="label-caps mb-5 text-muted">
@@ -61,9 +60,7 @@ export default function LandingSplit({
           <PasswordGateForm slug={project.slug} />
         </div>
 
-        <p className="mt-16 text-[11px] text-muted">
-          For authorized recipients only. Materials are confidential.
-        </p>
+        <ConfidentialityFooter align="left" />
       </div>
     </div>
   );
