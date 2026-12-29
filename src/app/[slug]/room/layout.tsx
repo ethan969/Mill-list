@@ -19,6 +19,7 @@ export default async function RoomLayout({
     select: {
       id: true,
       title: true,
+      productionCompany: true,
       isPublished: true,
       themeId: true,
       accentColor: true,
@@ -57,6 +58,7 @@ export default async function RoomLayout({
         <RoomSidebar
           slug={slug}
           title={project.title}
+          productionCompany={project.productionCompany}
           logoUrl={logoUrl}
           availability={availability}
         />
@@ -83,6 +85,7 @@ export default async function RoomLayout({
       <RoomNav
         slug={slug}
         title={project.title}
+        productionCompany={project.productionCompany}
         logoUrl={logoUrl}
         availability={availability}
       />

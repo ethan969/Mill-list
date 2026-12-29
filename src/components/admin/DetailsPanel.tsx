@@ -252,8 +252,8 @@ export default function DetailsPanel({
           <p className="mt-1 text-xs text-muted">
             Shown on this film&apos;s own page within any slate it belongs
             to, alongside the logline, team (below, in About Us) and a
-            downloadable Creative Deck. Not shown on this project&apos;s own
-            room.
+            downloadable Creative Deck — and on this project&apos;s own room,
+            in its Overview tab.
           </p>
         </div>
 

@@ -17,6 +17,7 @@ export default function FinanceStat({
   kind,
   currencySymbol,
   icon,
+  divider = "top",
 }: {
   label: string;
   value?: string;
@@ -24,18 +25,35 @@ export default function FinanceStat({
   kind?: CountUpKind;
   currencySymbol?: string;
   icon?: StatIconKind;
+  /**
+   * "top" (default): each tile gets its own top rule, laid out in a grid —
+   * the shape used by strips that always carry 3-4 real stats (finance tab,
+   * slate finance overview, slate film page). "left": a vertical hairline
+   * between items in a full-height flex strip with no rule before the
+   * first item, per DESIGN.md §7 — for a strip that can structurally hold
+   * fewer items than a fixed grid's column count (e.g. room Overview).
+   */
+  divider?: "top" | "left";
 }) {
   return (
-    <div className="border-t border-border pt-3">
+    <div
+      className={
+        divider === "left"
+          ? "border-l border-border pl-4 first:border-l-0 first:pl-0"
+          : "border-t border-border pt-3"
+      }
+    >
       <StatIcon kind={icon ?? (kind === "percent" ? "percent" : kind ? "money" : "generic")} />
-      <p className="label-caps mt-2 text-muted">{label}</p>
-      <p className="mt-1 font-display text-section leading-none">
-        {numericValue !== undefined && kind ? (
-          <CountUpValue value={numericValue} kind={kind} currencySymbol={currencySymbol} />
-        ) : (
-          value
-        )}
-      </p>
+      <dl>
+        <dt className="label-caps mt-2 text-muted">{label}</dt>
+        <dd className="mt-1 font-display text-section leading-tight">
+          {numericValue !== undefined && kind ? (
+            <CountUpValue value={numericValue} kind={kind} currencySymbol={currencySymbol} />
+          ) : (
+            value
+          )}
+        </dd>
+      </dl>
     </div>
   );
 }

@@ -27,7 +27,12 @@ export default async function OverviewPage({
   if (!project.logline && !project.approximateBudget && !project.idealShootWindow) {
     const fallback = firstAvailableSection(await getRoomAvailability(project.id));
     if (fallback) redirect(`/${slug}/room/${fallback}`);
-    return <EmptyState label="An overview" />;
+    return (
+      <EmptyState
+        label="An overview"
+        message="This room is still being put together — check back soon."
+      />
+    );
   }
 
   return (
@@ -42,15 +47,20 @@ export default async function OverviewPage({
       )}
 
       {(project.approximateBudget || project.idealShootWindow) && (
-        <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+        <div className="flex flex-wrap gap-x-8 gap-y-5">
           {project.approximateBudget && (
-            <FinanceStat label="Approximate budget" value={project.approximateBudget} />
+            <FinanceStat
+              label="Approximate budget"
+              value={project.approximateBudget}
+              divider="left"
+            />
           )}
           {project.idealShootWindow && (
             <FinanceStat
               label="Ideal shooting window"
               value={project.idealShootWindow}
               icon="calendar"
+              divider="left"
             />
           )}
         </div>

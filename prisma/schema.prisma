@@ -213,10 +213,10 @@ model Project {
   aboutContent        String?
   aboutTeam           Json?
   /// Shown on this film's dedicated page within a slate (src/app/slate/
-  /// [slug]/[projectSlug]) — free text, e.g. "$2M - $4M". Not used by the
-  /// project's own room.
+  /// [slug]/[projectSlug]) and on the project's own room Overview tab
+  /// (src/app/[slug]/room/overview) — free text, e.g. "$2M - $4M".
   approximateBudget   String?
-  /// Same slate-film-page-only use as approximateBudget, e.g. "Spring 2026".
+  /// Same dual use as approximateBudget, e.g. "Spring 2026".
   idealShootWindow    String?
   /// All of currency/grossBudget/equitySought/minimumTicket/financeSources
   /// below are additive finance tracking, independent of the free-text
